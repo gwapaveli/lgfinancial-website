@@ -1,4 +1,4 @@
 files.json
 .vercel
 .env*
-docs
+/docs

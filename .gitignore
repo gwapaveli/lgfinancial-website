@@ -1,0 +1,7 @@
+.vercel
+.env*
+files.json
+.DS_Store
+
+# The private notes repo (gwapaveli/lgfinancial-docs) is cloned here. It is not part of this public repo.
+/docs

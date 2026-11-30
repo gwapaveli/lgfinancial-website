@@ -1,0 +1,60 @@
+# After each push to main goes live on Vercel, tell Bing (and so ChatGPT search and Copilot)
+# which pages changed. See scripts/indexnow.py. Google does not use IndexNow.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Send every page in the sitemap"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  statuses: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Vercel posts a "Vercel" commit status when the deploy is live. Wait for it, so Bing
+      # never fetches the old version of a page.
+      - name: Wait for the Vercel deploy
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            state=$(gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/status" \
+              --jq '[.statuses[] | select(.context == "Vercel")][0].state // "missing"')
+            echo "Vercel deploy: $state"
+            [ "$state" = "success" ] && exit 0
+            [ "$state" = "failure" ] || [ "$state" = "error" ] && { echo "Deploy failed, nothing sent."; exit 1; }
+            sleep 15
+          done
+          echo "Deploy did not finish in 15 minutes, nothing sent."
+          exit 1
+
+      - name: Send changed pages
+        if: github.event_name == 'push'
+        run: |
+          base="${{ github.event.before }}"
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then base="${{ github.sha }}~1"; fi
+          python3 scripts/indexnow.py --changed "$base" "${{ github.sha }}"
+
+      - name: Send every page
+        if: github.event_name == 'workflow_dispatch' && inputs.all
+        run: python3 scripts/indexnow.py --sitemap

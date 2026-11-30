@@ -1,0 +1,818 @@
+{
+  "outputDirectory": "site",
+  "buildCommand": "",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/doctors",
+      "destination": "/critical-illness-insurance-for-doctors/?utm_source=doctor-email&utm_medium=email&utm_campaign=ci-doctors-2026-11",
+      "statusCode": 302
+    },
+    {
+      "source": "/doctors/",
+      "destination": "/critical-illness-insurance-for-doctors/?utm_source=doctor-email&utm_medium=email&utm_campaign=ci-doctors-2026-11",
+      "statusCode": 302
+    },
+    {
+      "source": "/ontario-corporate-tax-rates",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ontario-corporate-tax-rates/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-compensation-arrangement",
+      "destination": "/individual-pension-plan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-compensation-arrangement/",
+      "destination": "/individual-pension-plan/",
+      "statusCode": 301
+    },
+    {
+      "source": "/capital-dividend-account",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/capital-dividend-account/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/salary-vs-dividends",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/salary-vs-dividends/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.lgfinancial.ca"
+        }
+      ],
+      "destination": "https://lgfinancial.ca/:path*",
+      "statusCode": 301
+    },
+    {
+      "source": "/burlington",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/burlington/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/split-dollar-insurance",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/split-dollar-insurance/",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-advantage-strategies",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/tax-advantage-strategies/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business/:path*",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business/:path*/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Business_Planning.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Contact.html",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Critical_Illness.html",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Home.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Insurance.html",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Investment.html",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Medical_Dental.html",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Mortgage_Insurance.html",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/WSIB.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/2",
+      "destination": "/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/page/2/",
+      "destination": "/insights/",
+      "statusCode": 301
+    },
+    {
+      "source": "/company.html",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us-two",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us-two/",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact-us.html",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business/embed",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-planning-strategies-to-maximize-savings-for-your-business/embed/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/education-planning",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/education-planning/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/estate-planning",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/estate-planning/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-condition",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/terms-condition/",
+      "destination": "/privacy-policy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-readiness-survey",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-readiness-survey/",
+      "destination": "/contact-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefit-plans",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefit-plans/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefits.html",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/health-dental-insurance",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/health-dental-insurance/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-original",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-original/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investment-plans",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investment-plans/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-insurance---benefits.html",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/long-term-care-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/long-term-care-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mortgage-insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mortgage-insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/no-medical-guaranteed-acceptance-permanent-life-insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/no-medical-guaranteed-acceptance-permanent-life-insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/planning-for-the-future-how-group-pension-saving-plans-benefit-employers-and-employees",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/planning-for-the-future-how-group-pension-saving-plans-benefit-employers-and-employees/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-plan",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-plan/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-planning",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/retirement-planning/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-ultimate-guide-to-group-benefits-how-to-offer-competitive-employee-packages",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/the-ultimate-guide-to-group-benefits-how-to-offer-competitive-employee-packages/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/travel-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wealth-and-estate-management-securing-your-legacy-for-future-generations",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wealth-and-estate-management-securing-your-legacy-for-future-generations/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wealth-management",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/wealth-management/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefits-pensions",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefits-pensions/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investments-wealth-management",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investments-wealth-management/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-savings-strategies",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-tax-savings-strategies/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oakville",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/oakville/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mississauga",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mississauga/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hamilton",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hamilton/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/milton",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/milton/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-owned-life-insurance",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/corporate-owned-life-insurance/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-accountants",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/for-accountants/",
+      "destination": "/about-us/",
+      "statusCode": 301
+    },
+    {
+      "source": "/term-life-insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/term-life-insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/whole-life-insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/whole-life-insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-much-life-insurance-do-i-need",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/how-much-life-insurance-do-i-need/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-insurance-over-60",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/life-insurance-over-60/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mortgage-life-insurance",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/mortgage-life-insurance/",
+      "destination": "/life-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disability-insurance",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/disability-insurance/",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business-group-benefits",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/small-business-group-benefits/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/health-spending-account",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/health-spending-account/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefits-cost",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-benefits-cost/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/switching-group-benefits-providers",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/switching-group-benefits-providers/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-rrsp-dpsp",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/group-rrsp-dpsp/",
+      "destination": "/group-benefits/",
+      "statusCode": 301
+    },
+    {
+      "source": "/immediate-financing-arrangement",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/immediate-financing-arrangement/",
+      "destination": "/insured-retirement-program/",
+      "statusCode": 301
+    },
+    {
+      "source": "/key-person-insurance",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/key-person-insurance/",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-sell-insurance",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/buy-sell-insurance/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-corporation-planning",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/professional-corporation-planning/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-planning",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-planning/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-planning-for-business-owners",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/financial-planning-for-business-owners/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investing-inside-a-corporation",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/investing-inside-a-corporation/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/holding-company-planning",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/holding-company-planning/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-succession-planning",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-succession-planning/",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/critical-illness-insurance-business-owners",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/critical-illness-insurance-business-owners/",
+      "destination": "/critical-illness-insurance/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/rrsp-deadline",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/rrsp-deadline/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/rrsp-to-rrif-conversion",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/rrsp-to-rrif-conversion/",
+      "destination": "/investments/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/year-end-checklist-business-owners",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/year-end-checklist-business-owners/",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/bonus-accrual-180-day-rule",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/bonus-accrual-180-day-rule/",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ontario-dividend-tax-credit-2027",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    },
+    {
+      "source": "/insights/ontario-dividend-tax-credit-2027/",
+      "destination": "/insights/retained-earnings-options/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/drafts/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/assets/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

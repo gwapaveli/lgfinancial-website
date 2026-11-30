@@ -1612,3 +1612,9 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
 .cal-card iframe { display: block; min-height: 640px; border-radius: 12px; }
 .cal-call { margin: 22px 0 0; text-align: center; font-size: 1.1rem; color: var(--grey-700); }
 .cal-call a { font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+/* Investments page (November 30, 2026): 4 fund tiles, 2 across on tablets, 4 across on wide screens */
+@media (min-width: 600px) { .figure-tiles--4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .figure-tiles--4 { grid-template-columns: repeat(4, 1fr); } }
+.figure-tiles--4 .figure-tile__num { margin-bottom: 16px; font-size: clamp(2.2rem, 3.2vw, 2.6rem); }
+.funds-more { margin: 28px 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--grey-800); max-width: 92ch; }

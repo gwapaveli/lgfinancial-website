@@ -48,9 +48,9 @@ The visitors are older business owners. The site exists to get them to call.
   - IRP: growth is tax-free inside an exempt policy. Money comes out as a loan from a bank, secured by the policy, which is not income. Do not say a policy loan from the insurer is tax-free.
   - IPP is NOT tax-free: contributions are generally deductible and growth is sheltered, but the pension is taxed when paid. Do not call an IPP "locked in".
 - No invented numbers. Every figure must trace to a source (see `docs/content-sources/`). If it can't, show the idea without dollar amounts.
-- Goran's titles: "Goran Lacic, CFP®, Financial Advisor and CEO, LG Financial Group". Write CFP® after his name or as an adjective, never as a noun.
+- Goran's title: "Goran Lacic, Financial Advisor, LG Financial Group". He is only a Financial Advisor: no "CFP®", no "CEO", never "Financial Planner" (Goran, December 1, 2026).
 - Never write a client story or a quote in Goran's voice unless he gave those exact words.
-- Address everywhere: 2944 Addison St, Burlington, ON L7M 4M6. Phone: 289 339-8100.
+- No street address anywhere: the office is moving (December 1, 2026). Area line: "Based in Burlington. Serving Oakville, Milton, Mississauga, Hamilton & the GTA." Phone: 289 339-8100.
 
 ## How it must look
 

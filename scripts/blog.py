@@ -83,18 +83,18 @@ PRIMARY_SOURCES = (
 )
 # Who wrote the post. Only facts with a source: the years come from Goran's LinkedIn experience
 # (in the insurance business since August 2004, LG Financial Group since August 2008). On 2026-12-01 the user said
-# Goran is only a Financial Advisor: no "CFP®" and no "CEO" anywhere. Never write "Financial Planner".
+# Goran is a Financial Advisor and the CEO, and does not hold the CFP: never write "CFP®" or "Financial Planner".
 LINKEDIN = "https://www.linkedin.com/in/goranlacic/"
 AUTHOR = {
     "@type": "Person",
     "@id": f"{BASE_URL}/about-us/#goran",
     "name": "Goran Lacic",
     "url": f"{BASE_URL}/about-us/",
-    "jobTitle": "Financial Advisor",
+    "jobTitle": "Financial Advisor and CEO",
     "worksFor": {"@id": f"{BASE_URL}/#insuranceagency"},
     "sameAs": [LINKEDIN],
 }
-BYLINE = ('<span>By <a href="/about-us/#goran">Goran Lacic</a>, Financial Advisor, LG Financial Group</span>'
+BYLINE = ('<span>By <a href="/about-us/#goran">Goran Lacic</a>, Financial Advisor and CEO, LG Financial Group</span>'
           "<span>In the insurance business since 2004</span>")
 MIN_WORDS, MAX_WORDS = 900, 1600
 MAX_TITLE, MAX_DESCRIPTION = 62, 155

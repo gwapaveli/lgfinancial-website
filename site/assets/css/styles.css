@@ -1618,3 +1618,8 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
 @media (min-width: 1000px) { .figure-tiles--4 { grid-template-columns: repeat(4, 1fr); } }
 .figure-tiles--4 .figure-tile__num { margin-bottom: 16px; font-size: clamp(2.2rem, 3.2vw, 2.6rem); }
 .funds-more { margin: 28px 0 0; font-size: 1.05rem; line-height: 1.6; color: var(--grey-800); max-width: 92ch; }
+
+/* Partners page and About Us (December 1, 2026): a plain text link under the hero button, and the partner line under the About steps */
+.page-intro__link { margin: 18px 0 0; font-size: 1.02rem; }
+.page-intro__link a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.about-partners { margin: 24px 0 0; font-size: 1.02rem; line-height: 1.6; color: var(--grey-800); }

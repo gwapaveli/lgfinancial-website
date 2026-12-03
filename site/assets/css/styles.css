@@ -1668,3 +1668,80 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
 .calc__stay b { color: var(--navy); }
 @media (prefers-reduced-motion: reduce) { .calc__fill { transition: none; } }
 .calc-link { margin: 24px 0 0; text-align: center; font-size: 1.05rem; color: var(--grey-800); }
+
+/* Estate planning page and the estate tax and RRSP/TFSA calculators (December 3, 2026). Navy, white and greys only. */
+.agebars--6 { grid-template-columns: repeat(6, 1fr); }
+.agebars__axis--6 { grid-template-columns: repeat(6, 1fr); }
+.agebars--6 .agebars__bar { width: min(72px, 70%); }
+.agebars--6 .agebars__bar b { font-size: 0.95rem; }
+@media (min-width: 760px) { .agebars--6 .agebars__bar b { font-size: 1.15rem; } }
+.est-table-wrap { margin-top: 28px; overflow-x: auto; }
+.est-table { width: 100%; border-collapse: collapse; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.est-table caption { caption-side: top; text-align: left; margin: 0 0 10px; font-weight: 600; color: var(--navy); }
+.est-table th, .est-table td { padding: 11px 12px; border-bottom: 1px solid var(--grey-200); text-align: right; vertical-align: top; white-space: nowrap; }
+.est-table th:first-child, .est-table td:first-child { text-align: left; white-space: normal; }
+.est-table thead th { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--grey-600); border-bottom: 2px solid var(--grey-200); vertical-align: bottom; white-space: normal; }
+.est-table tbody th { font-weight: 600; color: var(--grey-800); }
+.est-table .is-total th, .est-table .is-total td { font-weight: 700; color: var(--navy); border-bottom: 0; border-top: 2px solid var(--navy); }
+.est-table .is-key { font-weight: 700; color: var(--navy); }
+.est-list { margin: 0; padding-left: 1.2em; }
+.est-list li { margin-bottom: 8px; color: var(--grey-700); }
+.est-list li b { color: var(--navy); }
+.cards .card .plain-list { margin-top: 4px; }
+
+/* Calculator inputs in rows: asset, purchase value, value today */
+.calc--wide .calc__inputs { grid-template-columns: 1fr; gap: 26px; }
+.calc__group { display: flex; flex-direction: column; gap: 12px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.calc__group > legend, .calc__group > h2 { padding: 0; margin: 0; font-family: var(--font-sans); font-weight: 700; font-size: 1.1rem; color: var(--navy); }
+.calc__rows { display: grid; gap: 14px; }
+.calc__row { display: grid; gap: 8px; padding: 14px 16px; background: var(--white); border: 1px solid var(--grey-200); border-radius: var(--radius-md); }
+.calc__row-name { margin: 0; font-weight: 600; color: var(--grey-800); }
+.calc__row-name small { display: block; font-size: 0.9rem; font-weight: 400; color: var(--grey-600); }
+.calc__pair { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.calc__mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.calc__mini > label { font-size: 0.9rem; font-weight: 600; color: var(--grey-700); }
+.calc__mini .calc__money { padding: 4px 10px; }
+.calc__mini .calc__money span { font-size: 1.15rem; }
+.calc__mini .calc__money input { font-size: 1.2rem; }
+.calc__money--pct span { order: 2; }
+.calc__money input[type="number"] { -moz-appearance: textfield; }
+.calc__money input[type="number"]::-webkit-outer-spin-button, .calc__money input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.calc__settings { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+.calc__hint { margin: 0; font-size: 0.93rem; line-height: 1.5; color: var(--grey-600); }
+.calc__check { display: flex; align-items: flex-start; gap: 10px; font-size: 1rem; color: var(--grey-800); cursor: pointer; }
+.calc__check input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--navy); }
+.calc__warn { margin: 0; padding: 10px 14px; font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--navy); background: var(--white); border: 1px solid var(--navy); border-radius: var(--radius-sm); }
+@media (min-width: 760px) {
+  .calc__rows { grid-template-columns: 1fr 1fr; }
+  .calc__settings { grid-template-columns: repeat(4, 1fr); }
+  .calc__settings--3 { grid-template-columns: repeat(3, 1fr); }
+  .calc__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+}
+.calc__way dl { margin: 0; display: flex; flex-direction: column; gap: 0; }
+.calc__way dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--grey-100); }
+.calc__way dt { font-size: 0.98rem; color: var(--grey-700); }
+.calc__way dd { margin: 0; font-weight: 600; color: var(--grey-900); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc__way dl > div.is-total { border-bottom: 0; border-top: 2px solid var(--navy); margin-top: 4px; padding-top: 10px; }
+.calc__way dl > div.is-total dt { font-weight: 700; color: var(--navy); }
+.calc__way dl > div.is-total dd { font-family: var(--font-serif); font-size: 1.5rem; color: var(--navy); }
+.calc__bars--amt .calc__bar { grid-template-columns: 10.5rem 1fr 7.5rem; }
+.calc__amt { text-align: right; font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 520px) { .calc__bars--amt .calc__bar { grid-template-columns: 1fr 7rem; } .calc__pair { grid-template-columns: 1fr; } .calc__settings { grid-template-columns: 1fr; } }
+.calc-cards .card { text-decoration: none; }
+@media (min-width: 760px) { .cards--2 { grid-template-columns: repeat(2, 1fr); } }
+.panel p + p { margin-top: 12px; }
+.panel p b { color: var(--navy); }
+.est-conditions { max-width: 76ch; margin-top: 26px; }
+/* On phones each table row becomes a small block, so no number is cut off */
+@media (max-width: 640px) {
+  .est-table thead { display: none; }
+  .est-table caption { display: block; width: 100%; }
+  .est-table, .est-table tbody, .est-table tr, .est-table th, .est-table td { display: block; width: 100%; }
+  .est-table tr { padding: 10px 0; border-bottom: 1px solid var(--grey-200); }
+  .est-table tbody th { padding: 4px 0; border: 0; font-size: 1.05rem; color: var(--navy); }
+  .est-table td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; text-align: right; }
+  .est-table td::before { content: attr(data-label); text-align: left; font-weight: 400; color: var(--grey-600); }
+  .est-table td:empty { display: none; }
+  .est-table .is-total th, .est-table .is-total td { border-top: 0; }
+  .est-table tr.is-total { border-top: 2px solid var(--navy); border-bottom: 0; }
+}

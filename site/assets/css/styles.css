@@ -1745,3 +1745,15 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
   .est-table .is-total th, .est-table .is-total td { border-top: 0; }
   .est-table tr.is-total { border-top: 2px solid var(--navy); border-bottom: 0; }
 }
+
+/* Estate planning page, compact version (December 3, 2026, owner's request): less space between sections */
+.page-compact .section { padding: 40px 0; }
+@media (min-width: 900px) { .page-compact .section { padding: 56px 0; } }
+.page-compact .section-head { margin-bottom: 24px; }
+.page-compact .section-head h2 { margin-bottom: 10px; }
+.page-compact .calc-cards .card { padding-top: 22px; padding-bottom: 22px; }
+.page-compact .agebars { height: 220px; }
+@media (min-width: 760px) { .page-compact .agebars { height: 230px; } .page-compact .fig { padding: 28px 36px; } }
+.page-compact .cards .plain-list li { padding: 7px 0 7px 22px; }
+.page-compact .cards .plain-list li::before { top: 17px; }
+.page-compact .figure-tile { padding: 22px 24px; }

@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261203">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261203b">
 
   <script type="application/ld+json">
 {
@@ -161,7 +161,7 @@
 })();
 </script>
 </head>
-<body>
+<body class="page-compact">
   <div class="topbar">
     <div class="topbar__inner">
       <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Based in Burlington. Helping business owners in Oakville, Milton, Mississauga, Hamilton &amp; the GTA.</span></p>
@@ -249,12 +249,33 @@
       </div>
     </section>
 
-    <section class="section" id="what-happens">
+    <section class="section" id="calculators">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Calculators</span>
+          <h2>Estate tax and retirement calculators</h2>
+          <p class="lead">Try your own numbers. It takes a minute.</p>
+        </div>
+        <div class="cards cards--2 calc-cards">
+          <a class="card" href="/estate-tax-calculator/">
+            <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
+            <h3 class="card__title">Estate tax calculator</h3>
+            <p class="card__body">Enter what you paid and what it is worth today. See the capital gains tax and probate at death, today and in the future.</p>
+          </a>
+          <a class="card" href="/rrsp-tfsa-calculator/">
+            <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
+            <h3 class="card__title">RRSP and TFSA calculator</h3>
+            <p class="card__body">See what your savings could grow to, and what they could pay you each year when you retire.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="what-happens">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">What Happens</span>
           <h2>What happens to your estate when you die</h2>
-          <p class="lead">For a married couple, the tax waits until the second death. Then it all comes due at once.</p>
         </div>
         <ol class="steps steps--4">
           <li><h3>First death</h3><p>Everything passes to your spouse. No tax is paid yet.</p></li>
@@ -265,12 +286,12 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="what-is-taxed">
+    <section class="section" id="what-is-taxed">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">What Is Taxed</span>
           <h2>What CRA taxes when you die</h2>
-          <p class="lead">Canada has no tax called an estate tax. But tax is due on your final tax return, as if you sold everything the day you died.</p>
+          <p class="lead">Canada has no tax called an estate tax. But tax is due on your final tax return, as if you sold everything. <a href="/insights/estate-tax-canada/">Read more</a>.</p>
         </div>
         <div class="cards cards--3">
           <article class="card">
@@ -301,16 +322,15 @@
             </ul>
           </article>
         </div>
-        <p class="calc-link">The tax is due even though nothing was sold. So the cash has to come from somewhere. <a href="/insights/estate-tax-canada/">Read more about estate tax in Canada</a>.</p>
       </div>
     </section>
 
-    <section class="section" id="example">
+    <section class="section section--alt" id="example">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">An Example</span>
           <h2>Estate tax example: $738,000 today, $3.46 million in 25 years</h2>
-          <p class="lead">A couple owns company shares and an investment property. Both grow 4% a year. The longer the wait, the bigger the tax.</p>
+          <p class="lead">A couple's company shares cost $100 and are worth $4 million today. Their investment property cost $800,000 and is worth $2 million. Both grow 4% a year.</p>
         </div>
         <figure class="fig">
           <div class="agebars agebars--6" role="img" aria-label="Tax at the second death in the example: today $738,000, year 5 $1.09 million, year 10 $1.52 million, year 15 $2.05 million, year 20 $2.69 million, year 25 $3.46 million">
@@ -322,46 +342,27 @@
             <div class="agebars__group"><div class="agebars__bar is-ipp" style="--h:100%"><b>$3.46M</b></div></div>
           </div>
           <div class="agebars__axis agebars__axis--6" aria-hidden="true"><span>Today</span><span>Year 5</span><span>Year 10</span><span>Year 15</span><span>Year 20</span><span>Year 25</span></div>
-          <div class="est-table-wrap">
-            <table class="est-table">
-              <caption>The tax at the second death, 25 years from now</caption>
-              <thead>
-                <tr><th scope="col">What they own</th><th scope="col">Purchase value</th><th scope="col">Value today</th><th scope="col">Value in 25 years</th><th scope="col">Tax</th></tr>
-              </thead>
-              <tbody>
-                <tr><th scope="row">Company shares</th><td data-label="Purchase value">$100</td><td data-label="Value today">$4,000,000</td><td data-label="Value in 25 years">$10,663,000</td><td data-label="Tax">$2,172,000</td></tr>
-                <tr><th scope="row">Investment property</th><td data-label="Purchase value">$800,000</td><td data-label="Value today">$2,000,000</td><td data-label="Value in 25 years">$5,332,000</td><td data-label="Tax">$1,213,000</td></tr>
-                <tr><th scope="row">Probate on the property</th><td data-label="Purchase value"></td><td data-label="Value today"></td><td data-label="Value in 25 years"></td><td data-label="Tax">$79,000</td></tr>
-                <tr class="is-total"><th scope="row">Total</th><td data-label="Purchase value"></td><td data-label="Value today">$6,000,000</td><td data-label="Value in 25 years">$15,995,000</td><td data-label="Tax">$3,464,000</td></tr>
-              </tbody>
-            </table>
-          </div>
         </figure>
-        <p class="fig__note">Good to know: an example, not anyone's real assets. Half of each gain is taxed at the top 2026 Ontario rate, 53.53%. Both spouses use the capital gains exemption on the shares. Probate is Ontario's 1.5% on the property above $50,000. The shares pass by a second will, with no probate.</p>
+        <p class="fig__note">Good to know: an example, not anyone's real assets. Half of each gain taxed at the top 2026 Ontario rate (53.53%), both exemptions used, and 1.5% probate on the property only.</p>
       </div>
     </section>
 
-    <section class="section section--alt" id="exemption">
+    <section class="section" id="exemption">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">The Exemption</span>
           <h2>The lifetime capital gains exemption: plan it, or lose it</h2>
-          <p class="lead">Each owner can shelter a big part of the gain on small business shares. It takes planning.</p>
+          <p class="lead">Each owner can shelter a big part of the gain on small business shares. It only works if 90% or more of the company's assets are used in the business, so plan ahead with your accountant.</p>
         </div>
         <div class="figure-tiles">
           <div class="figure-tile"><span class="figure-tile__num">$1,275,000</span><h3>Per person, in 2026</h3><p>Gain on qualifying small business shares that is not taxed. It goes up each year with inflation.</p></div>
           <div class="figure-tile"><span class="figure-tile__num">$2,550,000</span><h3>For a couple</h3><p>When both of you own shares, and the plan uses both exemptions.</p></div>
           <div class="figure-tile"><span class="figure-tile__num">$682,500</span><h3>Tax saved in our example</h3><p>It is already counted in the $3.46 million bill above.</p></div>
         </div>
-        <ul class="plain-list est-conditions">
-          <li>90% or more of the company's assets must be used in the business.</li>
-          <li>Extra cash and investments in the company can make the shares fail. Your accountant can move them out ahead of time.</li>
-          <li>Using both exemptions takes planning, often when the first spouse dies.</li>
-        </ul>
       </div>
     </section>
 
-    <section class="section" id="second-to-die">
+    <section class="section section--alt" id="second-to-die">
       <div class="container">
         <div class="split split--top">
           <div>
@@ -382,28 +383,6 @@
             <p><b>Your company.</b> It pays with money taxed at the lower company rate. The payout comes to the company, generally tax-free. Most of it can then go to your family as a tax-free capital dividend. Your accountant files the form for that.</p>
             <p><b>You.</b> You pay with your own money, after tax. Your family gets the payout directly, generally tax-free.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="calculators">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Calculators</span>
-          <h2>Estate tax and retirement calculators</h2>
-          <p class="lead">Try your own numbers. It takes a minute.</p>
-        </div>
-        <div class="cards cards--2 calc-cards">
-          <a class="card" href="/estate-tax-calculator/">
-            <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="8" y2="11"/><line x1="12" y1="11" x2="12" y2="11"/><line x1="16" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="8" y2="15"/><line x1="12" y1="15" x2="12" y2="15"/><line x1="16" y1="15" x2="16" y2="18"/><line x1="8" y1="18" x2="12" y2="18"/></svg></span>
-            <h3 class="card__title">Estate tax calculator</h3>
-            <p class="card__body">Enter what you paid and what it is worth today. See the capital gains tax and probate at death, today and in the future.</p>
-          </a>
-          <a class="card" href="/rrsp-tfsa-calculator/">
-            <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
-            <h3 class="card__title">RRSP and TFSA calculator</h3>
-            <p class="card__body">See what your savings could grow to, and what they could pay you each year when you retire.</p>
-          </a>
         </div>
       </div>
     </section>

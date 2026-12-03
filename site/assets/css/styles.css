@@ -887,7 +887,11 @@ a:hover { color: var(--gold-dark); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; padding: 64px 32px 40px; }
 }
 @media (min-width: 901px) {
-  .footer-grid { grid-template-columns: 1.3fr 1fr 0.85fr 1fr 1.1fr; gap: 48px; padding: 64px 56px 48px; }
+  .footer-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 48px; padding: 64px 56px 48px; }
+}
+@media (min-width: 1200px) {
+  .footer-grid { grid-template-columns: 1.25fr 1fr 0.85fr 1.15fr 0.75fr 1fr; gap: 36px; }
+  .footer-col h4 { white-space: nowrap; }
 }
 .footer-logo { display: inline-block; margin-bottom: 14px; text-decoration: none; }
 .footer-logo img { display: block; width: auto; height: auto; max-width: 200px; max-height: 52px; }

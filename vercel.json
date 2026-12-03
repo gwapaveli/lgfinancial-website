@@ -220,16 +220,6 @@
       "statusCode": 301
     },
     {
-      "source": "/estate-planning",
-      "destination": "/insured-retirement-program/",
-      "statusCode": 301
-    },
-    {
-      "source": "/estate-planning/",
-      "destination": "/insured-retirement-program/",
-      "statusCode": 301
-    },
-    {
       "source": "/terms-condition",
       "destination": "/privacy-policy/",
       "statusCode": 301

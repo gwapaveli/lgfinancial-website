@@ -17,6 +17,7 @@ const FORMS = {
   "group-benefits-lead": { subject: "New group benefits enquiry from lgfinancial.ca", thanks: "/contact-us/?sent=true" },
   "tax-planning-lead": { subject: "New corporate tax planning enquiry from lgfinancial.ca", thanks: "/contact-us/?sent=true" },
   "financial-planning-lead": { subject: "New financial planning enquiry from lgfinancial.ca", thanks: "/contact-us/?sent=true" },
+  "check-up": { subject: "New Financial Security Check-Up from lgfinancial.ca", thanks: "/financial-security-check-up/?sent=true" },
 };
 const SKIP = new Set(["form-name", "bot-field", "subject"]);
 

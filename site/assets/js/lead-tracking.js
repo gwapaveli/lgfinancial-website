@@ -23,6 +23,7 @@
     event('generate_lead', { form_name: formName });
     track(FORM_CONVERSION);
   }
+  window.lgCountLead = countLead;  // the check-up page sends its own form and counts it with this
 
   function describeSource(params, referrerHost) {
     var utm = (params.get('utm_source') || '').toLowerCase();

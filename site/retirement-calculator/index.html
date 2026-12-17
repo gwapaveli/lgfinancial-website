@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Calculator | LG Financial</title>
+  <meta name="description" content="Will your savings pay the retirement income you want? Enter what you have today and see until what age your savings could last, how much more to save each year, and our recommendations.">
+  <link rel="canonical" href="https://lgfinancial.ca/retirement-calculator/">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-48.png?v=2" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Retirement calculator: will your savings last?">
+  <meta property="og:description" content="Enter what you have today and see until what age your savings could pay the income you want, how much more to save each year, and our recommendations.">
+  <meta property="og:url" content="https://lgfinancial.ca/retirement-calculator/">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:image" content="https://lgfinancial.ca/assets/images/retired-couple-bench-lg-financial.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Retirement calculator: will your savings last?">
+  <meta name="twitter:description" content="Enter what you have today and see until what age your savings could pay the income you want, how much more to save each year, and our recommendations.">
+  <meta name="twitter:image" content="https://lgfinancial.ca/assets/images/retired-couple-bench-lg-financial.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261201b">
+  <style>
+/* Retirement calculator (approved by compliance December 17, 2026). */
+/* Layout: short navy header, inputs beside the result (one line, three figures, the savings-by-age chart), a navy call-to-action band, then fine print. */
+.rc, #report, #busy {
+  color-scheme: light;
+  --bg: #FFFFFF; --paper: #F4F6F9; --card: #FFFFFF; --ink: #17202E; --muted: #475467; --faint: #667085;
+  --line: #E1E5EB; --grid: #ECEFF3; --heading: #0B1F3A; --link: #2369A8; --focus: #2F80C9;
+  --band: #0B1F3A; --band-2: #16365F; --band-fg: #FFFFFF; --band-muted: #CBD7E9;
+  --plan: #2F80C9; --plan-fill: rgba(47, 128, 201, 0.16); --fix: #1F7A4D; --short: #B4542F;
+  --btn: #FFFFFF; --btn-fg: #0B1F3A;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+:where(.rc, #report) *, :where(.rc, #report) *::before, :where(.rc, #report) *::after { box-sizing: border-box; min-width: 0; }
+.rc { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--font-body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+:where(.rc, #report) h1, :where(.rc, #report) h2 { font-family: var(--font-display); color: var(--heading); font-weight: 600; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+:where(.rc, #report) p { margin: 0; }
+:where(.rc, #report) a { color: var(--link); }
+:where(.rc, #report) :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+:where(.rc, #report) .wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+:where(.rc, #report) .num { font-variant-numeric: tabular-nums; }
+:where(.rc, #report) .top { background: radial-gradient(120% 140% at 0% 0%, var(--band-2) 0%, var(--band) 58%); color: var(--band-fg); }
+:where(.rc, #report) .top .wrap { padding-block: 22px 28px; display: flex; flex-direction: column; gap: 12px; }
+:where(.rc, #report) .logo { height: 46px; width: auto; display: block; max-width: 100%; align-self: flex-start; object-fit: contain; }
+:where(.rc, #report) .top h1 { color: var(--band-fg); font-size: clamp(2rem, 4.6vw, 3rem); }
+:where(.rc, #report) .top p { color: var(--band-muted); font-size: 16.5px; max-width: 62ch; }
+:where(.rc, #report) .rc-calc .wrap { padding-block: 28px 36px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: start; }
+@media (min-width: 900px) {
+  :where(.rc, #report) .rc-calc .wrap { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 40px; }
+}
+/* Inputs */
+:where(.rc, #report) form { display: flex; flex-direction: column; gap: 16px; }
+:where(.rc, #report) .f { display: flex; flex-direction: column; gap: 5px; }
+:where(.rc, #report) .f label, :where(.rc, #report) .f .lab { font-weight: 600; font-size: 15px; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+:where(.rc, #report) .f label output { font-family: var(--font-display); font-size: 20px; color: var(--heading); font-weight: 700; }
+:where(.rc, #report) .f small { font-size: 13px; color: var(--faint); line-height: 1.4; }
+:where(.rc, #report) .money { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding-left: 12px; }
+:where(.rc, #report) .money, :where(.rc, #report) .box { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding-left: 12px; }
+:where(.rc, #report) .box:focus-within, :where(.rc, #report) .money:focus-within { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+:where(.rc, #report) .money span { color: var(--faint); font-weight: 600; }
+:where(.rc, #report) .box input { font: 600 17px var(--font-body); color: var(--ink); background: transparent; border: 0; width: 100%; height: 46px; padding: 0 12px 0 0; }
+:where(.rc, #report) .box input:focus { outline: none; }
+:where(.rc, #report) .box input::placeholder { color: var(--faint); font-weight: 500; }
+:where(.rc, #report) .money input, :where(.rc, #report) .pct input { font: 600 17px var(--font-body); color: var(--ink); background: transparent; border: 0; width: 100%; height: 46px; padding: 0 12px 0 6px; font-variant-numeric: tabular-nums; }
+:where(.rc, #report) .money input:focus, :where(.rc, #report) .pct input:focus { outline: none; }
+:where(.rc, #report) input[type="range"] { width: 100%; height: 44px; accent-color: var(--plan); margin: 0; }
+:where(.rc, #report) details { border-top: 1px solid var(--line); padding-top: 12px; }
+:where(.rc, #report) summary { cursor: pointer; font-weight: 600; font-size: 15px; color: var(--link); min-height: 44px; display: flex; align-items: center; }
+:where(.rc, #report) .as { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 6px; }
+:where(.rc, #report) .pct { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding-right: 12px; }
+:where(.rc, #report) .pct:focus-within { border-color: var(--focus); }
+:where(.rc, #report) .pct span { color: var(--faint); font-weight: 600; }
+:where(.rc, #report) .pct input { text-align: right; padding: 0 6px 0 12px; }
+/* Result */
+:where(.rc, #report) .res { display: flex; flex-direction: column; gap: 18px; }
+:where(.rc, #report) #headline { font-size: clamp(1.6rem, 3.4vw, 2.3rem); }
+:where(.rc, #report) #headline.short { color: var(--short); }
+:where(.rc, #report) #sub { font-size: 16.5px; color: var(--muted); max-width: 62ch; }
+:where(.rc, #report) #sub b { color: var(--ink); }
+:where(.rc, #report) .figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--heading); border-bottom: 1px solid var(--line); }
+:where(.rc, #report) .figs div { padding: 10px 12px 12px 0; display: flex; flex-direction: column; gap: 2px; }
+:where(.rc, #report) .figs div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+:where(.rc, #report) .figs b { font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.75rem); color: var(--heading); font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+:where(.rc, #report) .figs span { font-size: 13.5px; color: var(--faint); line-height: 1.35; }
+:where(.rc, #report) .figs .extra b { color: var(--fix); }
+@media (max-width: 520px) {
+  :where(.rc, #report) .figs { grid-template-columns: minmax(0, 1fr); }
+  :where(.rc, #report) .figs div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+}
+:where(.rc, #report) .chart { width: 100%; }
+:where(.rc, #report) #chart { width: 100%; display: block; overflow: visible; }
+:where(.rc, #report) .cs text { font: 500 12.5px var(--font-body); fill: var(--faint); }
+:where(.rc, #report) .cs .grid { stroke: var(--grid); }
+:where(.rc, #report) .cs .axis { stroke: var(--line); }
+:where(.rc, #report) .cs .area { fill: var(--plan-fill); }
+:where(.rc, #report) .cs .now { fill: none; stroke: var(--plan); stroke-width: 2.5; }
+:where(.rc, #report) .cs .fix { fill: none; stroke: var(--fix); stroke-width: 2.5; stroke-dasharray: 7 5; }
+:where(.rc, #report) .cs .ret { stroke: var(--heading); stroke-dasharray: 3 4; opacity: 0.55; }
+:where(.rc, #report) .cs .dot { fill: var(--short); }
+:where(.rc, #report) .cs text.lab { font-weight: 700; font-size: 13px; }
+:where(.rc, #report) .cs text.lab-now { fill: var(--plan); }
+:where(.rc, #report) .cs text.lab-fix { fill: var(--fix); }
+:where(.rc, #report) .cs text.lab-out { fill: var(--short); }
+:where(.rc, #report) .cs text.lab-ret { fill: var(--heading); font-weight: 600; }
+:where(.rc, #report) .chart p { font-size: 13px; color: var(--faint); margin-top: 4px; }
+/* Call to action */
+:where(.rc, #report) .cta { background: radial-gradient(120% 160% at 0% 0%, var(--band-2) 0%, var(--band) 60%); color: var(--band-fg); }
+:where(.rc, #report) .cta .wrap { padding-block: 30px; display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: space-between; }
+:where(.rc, #report) .cta h2 { color: var(--band-fg); font-size: clamp(1.5rem, 3vw, 2rem); }
+:where(.rc, #report) .cta p { color: var(--band-muted); font-size: 16px; max-width: 60ch; margin-top: 6px; }
+:where(.rc, #report) .cta .go { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+:where(.rc, #report) .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: var(--btn); color: var(--btn-fg); font-weight: 700; font-size: 16px; text-decoration: none; }
+:where(.rc, #report) .cta .go span { color: var(--band-muted); font-size: 14.5px; }
+:where(.rc, #report) .cta .go b { color: var(--band-fg); }
+:where(.rc, #report) footer .wrap { padding-block: 22px 32px; display: flex; flex-direction: column; gap: 10px; }
+:where(.rc, #report) .contact { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; font-size: 14px; color: var(--muted); }
+:where(.rc, #report) .contact b { color: var(--ink); }
+:where(.rc, #report) .fine { font-size: 12.5px; color: var(--faint); max-width: 130ch; }
+:where(.rc, #report) fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+:where(.rc, #report) fieldset + fieldset { border-top: 1px solid var(--line); padding-top: 16px; }
+:where(.rc, #report) legend { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; color: var(--heading); padding: 0; margin-bottom: 2px; }
+:where(.rc, #report) .f .seg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+:where(.rc, #report) .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+:where(.rc, #report) .f .seg label { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px 10px; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--card); cursor: pointer; }
+:where(.rc, #report) .f .seg input:checked + label { background: var(--band); color: #FFFFFF; }
+:where(.rc, #report) .f .seg input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -3px; }
+:where(.rc, #report) .f label output.small { font-family: var(--font-body); font-size: 15px; }
+:where(.rc, #report) .f[hidden] { display: none; }
+:where(.rc, #report) #own { font-size: 14.5px; color: var(--muted); }
+:where(.rc, #report) #own b { color: var(--ink); }
+:where(.rc, #report) .f .seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+:where(.rc, #report) .seg3 button { min-height: 52px; border: 0; border-left: 1px solid var(--line); background: var(--card); color: var(--muted); font: 600 14px var(--font-body); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 4px; }
+:where(.rc, #report) .seg3 button:first-child { border-left: 0; }
+:where(.rc, #report) .seg3 button small { font-weight: 500; font-size: 12px; color: inherit; opacity: 0.85; }
+:where(.rc, #report) .seg3 button[aria-pressed="true"] { background: var(--band); color: #FFFFFF; }
+:where(.rc, #report) .seg3 button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+:where(.rc, #report) #infl { font-size: 14.5px; color: var(--muted); }
+:where(.rc, #report) #infl b { color: var(--ink); }
+@media (min-width: 900px) {
+  :where(.rc, #report) .res { position: sticky; top: 16px; }
+}
+:where(.rc, #report) #for { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); margin-bottom: -8px; }
+:where(.rc, #report) .to-recs { font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start; }
+:where(.rc, #report) .to-recs:hover { text-decoration: underline; }
+.rc [hidden], #report[hidden], #report [hidden], #busy[hidden] { display: none !important; }
+:where(.rc, #report) .out { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+:where(.rc, #report) .obtn { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); color: var(--heading); font: 600 15px var(--font-body); cursor: pointer; }
+:where(.rc, #report) .obtn.pri { background: var(--heading); border-color: var(--heading); color: var(--bg); }
+:where(.rc, #report) .obtn:disabled { opacity: 0.6; cursor: progress; }
+:where(.rc, #report) .out .to-recs { margin-left: auto; }
+:where(.rc, #report) .pdf-msg { font-size: 13.5px; color: var(--faint); margin-top: -10px; }
+:where(.rc, #report) .pdf-msg:empty { display: none; }
+#busy { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: flex; align-items: center; justify-content: center; font: 600 18px var(--font-body); color: var(--heading); }
+/* The two-page PDF / printout. Hidden on screen; shown when printing and while the PDF is made. */
+#report { display: none; color-scheme: light; --ink: #17202E; --muted: #475467; --faint: #667085; --line: #E1E5EB; --grid: #ECEFF3; --heading: #0B1F3A; --link: #2369A8;
+  --plan: #2F80C9; --plan-fill: rgba(47, 128, 201, 0.16); --fix: #1F7A4D; --short: #B4542F; --band: #0B1F3A; color: var(--ink); font: 14px/1.5 var(--font-body); }
+.capturing #report { display: block; position: absolute; left: 0; top: 0; z-index: -1; }
+.sheet { width: 816px; height: 1056px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; }
+.r-top { background: #0B1F3A; color: #FFFFFF; padding: 24px 48px 22px; display: flex; flex-direction: column; gap: 10px; }
+.r-top img { height: 40px; width: auto; align-self: flex-start; }
+.r-top h1 { color: #FFFFFF; font-size: 30px; }
+.r-top p { color: #CBD7E9; font-size: 14px; }
+.r-top.slim { flex-direction: row; align-items: center; justify-content: space-between; padding-block: 13px; }
+.r-top.slim img { height: 30px; }
+.r-body { padding: 24px 48px 0; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+#r-head { font-size: 26px; }
+#r-head.short { color: var(--short); }
+.r-sub { font-size: 15px; color: var(--muted); }
+.r-sub b, .r-note b { color: var(--ink); }
+#report .figs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#report .figs div + div { border-left: 1px solid var(--line); border-top: 0; padding-left: 14px; }
+#report .figs b { font-size: 25px; }
+.r-note { font-size: 13px; color: var(--muted); }
+.r-cap { font-size: 12px; color: var(--faint); margin-top: -6px; }
+#report h3.r-h { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--heading); margin: 4px 0 0; }
+.r-nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 28px; margin: 0; border-top: 1px solid var(--line); }
+.r-nums div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--grid); }
+.r-nums dt { font-size: 12px; color: var(--faint); }
+.r-nums dd { margin: 0; font-size: 13px; font-weight: 600; color: var(--ink); text-align: right; }
+.r-foot { margin-top: auto; padding: 12px 48px 20px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 16px; }
+.r-foot b { color: var(--ink); }
+#r-recs-h { font-size: 24px; }
+#sheet2 .r-body, #r-body3 { padding-top: 20px; }
+#r-recs { list-style: none; margin: 2px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.r-goran { border: 1.5px solid var(--heading); border-radius: 10px; background: #F4F6F9; padding: 11px 16px 12px; display: flex; flex-direction: column; gap: 6px; }
+.r-goran b { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--heading); }
+.r-goran div { font-size: 13px; line-height: 1.45; color: var(--ink); }
+.r-goran div p { margin: 0 0 4px; }
+.r-goran div ul { margin: 0 0 4px; padding-left: 18px; }
+.r-goran span { font-size: 12px; color: var(--faint); font-style: italic; }
+#report .rec { padding: 9px 14px 10px; border-radius: 10px; gap: 3px; }
+#report .rec h3 { font-size: 15px; gap: 8px; }
+#report .rec h3 .n { width: 20px; height: 20px; font-size: 11px; line-height: 20px; top: -1px; }
+#report .rec p, #report .rec li { font-size: 12.5px; line-height: 1.42; }
+#report .rec ul { gap: 2px; }
+#sheet2 .r-body { gap: 9px; }
+#report .rec.lead ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.r-cta { background: #0B1F3A; color: #FFFFFF; border-radius: 12px; padding: 11px 20px; display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 6px; }
+.r-cta b { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
+.r-cta p { color: #CBD7E9; font-size: 12.5px; margin-top: 2px; }
+.r-cta .go { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; flex: none; }
+.r-cta a { background: #FFFFFF; color: #0B1F3A; font-weight: 700; font-size: 14px; text-decoration: none; border-radius: 8px; padding: 9px 16px; }
+.r-cta span { color: #CBD7E9; font-size: 12.5px; }
+.r-cta span b { font: 700 12.5px var(--font-body); color: #FFFFFF; }
+.r-fine { font-size: 9px; line-height: 1.4; color: var(--faint); margin-top: 4px; }
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body { background: #FFFFFF; }
+  body > :not(#report) { display: none !important; }
+  #report { display: block; }
+  .sheet + .sheet { break-before: page; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+/* Recommendations */
+:where(.rc, #report) .recs { background: var(--paper); border-top: 1px solid var(--line); }
+:where(.rc, #report) .recs .wrap { padding-block: 32px 38px; display: flex; flex-direction: column; gap: 10px; }
+:where(.rc, #report) .recs h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+:where(.rc, #report) .recs .intro { color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+:where(.rc, #report) #rec-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 700px) {
+  :where(.rc, #report) #rec-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+:where(.rc, #report) .rec { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+:where(.rc, #report) .rec.lead { grid-column: 1 / -1; border-top: 3px solid var(--heading); }
+:where(.rc, #report) .rec h3 { margin: 0; font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.25; color: var(--heading); display: flex; gap: 10px; align-items: baseline; text-wrap: balance; }
+:where(.rc, #report) .rec h3 .n { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--band); color: #FFFFFF; font: 700 13.5px/26px var(--font-body); text-align: center; position: relative; top: -2px; }
+:where(.rc, #report) .rec p, :where(.rc, #report) .rec li { font-size: 15px; color: var(--muted); }
+:where(.rc, #report) .rec b { color: var(--ink); }
+:where(.rc, #report) .rec ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+:where(.rc, #report) .note-card { margin-top: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+:where(.rc, #report) .note-card label { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; color: var(--heading); }
+:where(.rc, #report) .note-card textarea { width: 100%; min-height: 130px; resize: vertical; font: 16px/1.5 var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+:where(.rc, #report) .note-card textarea:focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 25%, transparent); }
+:where(.rc, #report) .note-card small { font-size: 13px; color: var(--faint); }
+@media (min-width: 700px) {
+  :where(.rc, #report) .rec.lead ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(.rc, #report) * { transition: none !important; }
+}
+
+/* Site fit (December 17, 2026). Everything above is the approved calculator, scoped to this page.
+   Below: the site's navy and greys in place of blue, green and orange, links in navy,
+   the site's page width, and room for the site's sticky header. */
+.rc, #report { --link: #0B1F3A; --plan: #0B1F3A; --plan-fill: rgba(102, 112, 133, 0.14); --fix: #475467; --short: #0B1F3A; }
+:where(.rc, #report) .figs .extra b { color: var(--heading); }
+:where(.rc, #report) p { color: inherit; }
+:where(.rc, #report) a { text-decoration-color: currentColor; }
+:where(.rc, #report) a:hover { color: var(--link); }
+:where(.rc, #report) .rec.lead { max-width: none; font-size: inherit; line-height: inherit; color: inherit; }
+:where(.rc) .wrap { max-width: var(--container); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+@media (min-width: 900px) {
+  :where(.rc) .wrap { padding-left: 40px; padding-right: 40px; }
+  :where(.rc) .res { top: calc(var(--header-h) + 16px); }
+}
+#busy { z-index: 200; }
+/* Save as PDF lines text up against a small inline picture. The site makes pictures block, which pushed text down in the PDF. */
+.capturing img { display: inline; }
+
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://lgfinancial.ca/" },
+        { "@type": "ListItem", "position": 2, "name": "Retirement", "item": "https://lgfinancial.ca/insured-retirement-program/" },
+        { "@type": "ListItem", "position": 3, "name": "Retirement Calculator", "item": "https://lgfinancial.ca/retirement-calculator/" }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://lgfinancial.ca/retirement-calculator/#webpage",
+      "url": "https://lgfinancial.ca/retirement-calculator/",
+      "name": "Retirement Calculator | LG Financial",
+      "description": "Will your savings pay the retirement income you want? Enter what you have today and see until what age your savings could last, how much more to save each year, and our recommendations.",
+      "isPartOf": { "@id": "https://lgfinancial.ca/#website" },
+      "about": { "@id": "https://lgfinancial.ca/#insuranceagency" }
+    }
+  ]
+}
+  </script>
+<!-- Replace the existing Netlify-injected Google tag snippet; do not append. -->
+<script>
+(function () {
+  if (location.hostname !== 'lgfinancial.ca' && location.hostname !== 'www.lgfinancial.ca') return;
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', 'AW-17987592872');
+  gtag('config', 'G-1818C7CTPF', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  gtag('config', 'G-PZB9Z3019J', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+  var tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=AW-17987592872';
+  document.head.appendChild(tag);
+})();
+</script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar__inner">
+      <p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Based in Burlington. Helping business owners in Oakville, Milton, Mississauga, Hamilton &amp; the GTA.</span></p>
+      <p><a href="tel:+12893398100">289 339-8100</a><span class="topbar__sep" aria-hidden="true">|</span><a href="mailto:info@lgfinancial.ca">info@lgfinancial.ca</a></p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="/" class="site-logo" aria-label="LG Financial Group Inc - Home"><img src="/assets/logo/lg-financial-logo.jpg" alt="LG Financial Group Inc" width="255" height="82"></a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/insured-retirement-program/">Retirement Program (IRP)</a></li>
+          <li><a href="/critical-illness-insurance/">Critical Illness</a></li>
+          <li><a href="/individual-pension-plan/">Pension Plan (IPP)</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">More Services</button>
+            <ul class="nav-dropdown">
+              <li><a href="/life-insurance/">Life Insurance</a></li>
+              <li><a href="/group-benefits/">Group Benefits</a></li>
+              <li><a href="/investments/">Investments</a></li>
+              <li><a href="/estate-planning/">Estate Planning</a></li>
+              <li><a href="/partners/">Partner with Us</a></li>
+            </ul>
+          </li>
+          <li><a href="/insights/">Blog</a></li>
+          <li><a href="/about-us/">About</a></li>
+          <li><a href="/contact-us/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="header-call" href="tel:+12893398100" aria-label="Call LG Financial Group at 289 339-8100"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></a>
+        <a class="btn btn--primary btn--sm header-cta" href="#enquiry">Get in Contact</a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+          <span class="nav-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="container mobile-nav__top">
+      <a href="/" class="site-logo" aria-label="LG Financial Group Inc - Home"><img src="/assets/logo/lg-financial-logo.jpg" alt="LG Financial Group Inc" width="255" height="82"></a>
+      <button class="mobile-nav__close" type="button" aria-label="Close menu">&times;</button>
+    </div>
+    <div class="container mobile-nav__body">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/insured-retirement-program/">Corporate Insured Retirement Program (IRP)</a></li>
+        <li><a href="/critical-illness-insurance/">Critical Illness Insurance</a></li>
+        <li><a href="/individual-pension-plan/">Individual Pension Plan (IPP)</a></li>
+        <li><a href="/life-insurance/">Life Insurance</a></li>
+        <li><a href="/group-benefits/">Group Benefits Plans</a></li>
+        <li><a href="/investments/">Investments (RRSP, TFSA, LIRA)</a></li>
+        <li><a href="/estate-planning/">Estate Planning</a></li>
+        <li><a href="/partners/">Partner with Us</a></li>
+        <li><a href="/insights/">Blog</a></li>
+        <li><a href="/about-us/">About Us</a></li>
+        <li><a href="/contact-us/">Contact Us</a></li>
+      </ul>
+      <div class="mobile-nav__cta">
+        <a class="btn btn--primary" href="#enquiry">Get in Contact</a>
+        <a class="btn btn--secondary" href="tel:+12893398100">Call 289 339-8100</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="page-intro">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a><span class="sep">/</span><a href="/insured-retirement-program/">Retirement</a><span class="sep">/</span><span aria-current="page">Calculator</span>
+        </nav>
+        <span class="eyebrow">Calculator for Families and Business Owners</span>
+        <h1>Retirement calculator</h1>
+        <p class="lead">Will your savings, property and pensions pay the income you want in retirement, and until what age? Fill in what you have today. For a couple, add both of you together.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="#enquiry">Get in Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="rc" id="calculator">
+<div class="rc-calc">
+  <div class="wrap">
+    <form id="f" aria-label="Your numbers" onsubmit="return false">
+      <div class="f">
+        <label for="who">Name</label>
+        <div class="box"><input id="who" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="For example, Daniel and Maria"></div>
+        <small>Optional. Shown on the results, the recommendations and the PDF.</small>
+      </div>
+      <div class="f">
+        <label for="age">Your age <output id="age-o" for="age">50</output></label>
+        <input type="range" id="age" min="25" max="75" step="1" value="50">
+      </div>
+      <div class="f">
+        <label for="retire">Age you want to retire <output id="retire-o" for="retire">65</output></label>
+        <input type="range" id="retire" min="45" max="80" step="1" value="65">
+      </div>
+      <fieldset>
+      <legend>Savings today</legend>
+      <div class="f">
+        <label for="rrsp">RRSP or RRIF</label>
+        <div class="money"><span>$</span><input id="rrsp" inputmode="numeric" autocomplete="off" value="250,000"></div>
+        <small>Including spousal and group RRSPs, LIRAs and DC pension plans</small>
+      </div>
+      <div class="f">
+        <label for="tfsa">TFSA</label>
+        <div class="money"><span>$</span><input id="tfsa" inputmode="numeric" autocomplete="off" value="90,000"></div>
+      </div>
+      <div class="f">
+        <label for="nreg">Non-registered investments</label>
+        <div class="money"><span>$</span><input id="nreg" inputmode="numeric" autocomplete="off" value="60,000"></div>
+        <small>Investment accounts, GICs and savings</small>
+      </div>
+      <div class="f">
+        <label for="corp">Investments inside your company</label>
+        <div class="money"><span>$</span><input id="corp" inputmode="numeric" autocomplete="off" value=""></div>
+        <small>If you’re incorporated; leave blank if not</small>
+      </div>
+      <div class="f">
+        <label for="save">You save each year</label>
+        <div class="money"><span>$</span><input id="save" inputmode="numeric" autocomplete="off" value="20,000"></div>
+        <small>Into all of the above, together</small>
+      </div>
+      </fieldset>
+      <fieldset>
+      <legend>Property</legend>
+      <div class="f">
+        <label for="home">Your home’s value</label>
+        <div class="money"><span>$</span><input id="home" inputmode="numeric" autocomplete="off" value="900,000"></div>
+        <small>Less any mortgage still owing when you retire</small>
+      </div>
+      <div class="f">
+        <label for="homefree">Free up by downsizing when you retire <output id="homefree-o" class="small" for="homefree">Keep it</output></label>
+        <input type="range" id="homefree" min="0" max="100" step="5" value="0">
+        <small>Leave it at 0 to keep your home</small>
+      </div>
+      <div class="f">
+        <label for="prop">Second property’s value</label>
+        <div class="money"><span>$</span><input id="prop" inputmode="numeric" autocomplete="off" value="500,000"></div>
+        <small>Cottage, rental or investment property</small>
+      </div>
+      <div class="f">
+        <label for="mort">Mortgage on it</label>
+        <div class="money"><span>$</span><input id="mort" inputmode="numeric" autocomplete="off" value="150,000"></div>
+        <small>Today’s balance. It’s taken off if you sell.</small>
+      </div>
+      <div class="f">
+        <label for="rent">Rental income from it, a year</label>
+        <div class="money"><span>$</span><input id="rent" inputmode="numeric" autocomplete="off" value="18,000"></div>
+        <small>After expenses</small>
+      </div>
+      <div class="f">
+        <span id="use-l" class="lab">When you retire, the second property</span>
+        <div class="seg" role="radiogroup" aria-labelledby="use-l">
+          <input type="radio" id="keep" name="use" value="keep" checked><label for="keep">Keep it and the rent</label>
+          <input type="radio" id="sell" name="use" value="sell"><label for="sell">Sell it</label>
+        </div>
+      </div>
+      </fieldset>
+      <fieldset>
+      <legend>Income in retirement</legend>
+      <div class="f">
+        <label for="want">Income you want in retirement, a year</label>
+        <div class="money"><span>$</span><input id="want" inputmode="numeric" autocomplete="off" value="100,000"></div>
+        <small>Before tax, in today’s dollars</small>
+      </div>
+      <div class="f">
+        <label for="pension">CPP, OAS and pensions you expect, a year</label>
+        <div class="money"><span>$</span><input id="pension" inputmode="numeric" autocomplete="off" value="30,000"></div>
+        <small>Your CPP and OAS estimates are in your My Service Canada Account</small>
+      </div>
+      </fieldset>
+      <fieldset>
+      <legend>Inflation and returns</legend>
+      <div class="f">
+        <label for="inf">Inflation, a year <output id="inf-o" for="inf">2.1%</output></label>
+        <input type="range" id="inf" min="0" max="6" step="0.1" value="2.1">
+      </div>
+      <div class="f">
+        <span class="lab" id="mix-l">Return on your investments</span>
+        <div class="seg seg3" role="group" aria-labelledby="mix-l">
+          <button type="button" data-pre="4" data-post="3.5" aria-pressed="false">Conservative<small>4% · 3.5%</small></button>
+          <button type="button" data-pre="5" data-post="4" aria-pressed="true">Balanced<small>5% · 4%</small></button>
+          <button type="button" data-pre="6" data-post="5" aria-pressed="false">Growth<small>6% · 5%</small></button>
+        </div>
+      </div>
+      <div class="f">
+        <label for="pre">Before you retire <output id="pre-o" for="pre">5%</output></label>
+        <input type="range" id="pre" min="0" max="10" step="0.25" value="5.0">
+      </div>
+      <div class="f">
+        <label for="post">In retirement <output id="post-o" for="post">4%</output></label>
+        <input type="range" id="post" min="0" max="10" step="0.25" value="4.0">
+        <small>Yearly returns after fees. Pick a mix above or set your own rates.</small>
+      </div>
+      </fieldset>
+      <details>
+        <summary>More assumptions</summary>
+        <div class="as">
+          <div class="f"><label for="plan">Plan income to age</label><div class="pct"><input id="plan" inputmode="numeric" autocomplete="off" value="95"></div></div>
+          <div class="f"><label for="cost">Costs and tax if you sell the second property</label><div class="pct"><input id="cost" inputmode="decimal" autocomplete="off" value="15"><span>%</span></div></div>
+        </div>
+        <small class="f">Costs and tax are a share of the second property’s value.</small>
+      </details>
+    </form>
+
+    <section class="res" aria-live="polite" aria-labelledby="headline">
+      <p id="for" hidden></p>
+      <h2 id="headline" class="short">At this pace, your savings could run out at about age 87.</h2>
+      <p id="sub">Saving about <b>$12,663 more a year</b> from now could make your savings last to age 95.</p>
+      <div class="figs">
+        <div><b id="avail">$976,510</b><span>Your savings when you retire, with any property sold</span></div>
+        <div><b id="need">$1,209,291</b><span id="need-l">Needed for your income to age 95</span></div>
+        <div class="extra"><b id="extra">$12,663</b><span>More to save each year to close the gap</span></div>
+      </div>
+      <div class="out">
+        <button type="button" class="obtn" id="print">Print</button>
+        <button type="button" class="obtn pri" id="save-pdf">Save as PDF</button>
+        <a class="to-recs" href="#recs">See our recommendations ↓</a>
+      </div>
+      <p class="pdf-msg" id="pdf-msg" role="status"></p>
+      <p id="infl">With inflation at 2.1% a year, <b>$100,000</b> today is about <b>$136,580</b> a year by the time you retire at 65. All figures here are in today’s dollars.</p>
+      <p id="own">Everything you own today, less the mortgage: <b>$1,650,000</b>. Still yours and not spent: your home ($900,000) and your second property ($500,000). The rent, $18,000 a year, counts as retirement income.</p>
+      <div class="chart">
+        <svg id="chart" class="cs" role="img" aria-label="Your savings by age"></svg>
+        <p>Savings by age, in today’s dollars.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<section class="recs" id="recs" aria-labelledby="recs-h">
+  <div class="wrap">
+    <h2 id="recs-h">Our recommendations</h2>
+    <p class="intro">Based on what you entered above. They’re starting points we go through with you, alongside your accountant, who leads the tax side.</p>
+    <ol id="rec-list"><li class="rec lead"><h3><span class="n">1</span>Ways to make your savings last longer</h3><p>Each of these, on its own:</p><ul><li>Save about <b>$12,663 more a year</b> from now: your savings could last to age 95.</li><li>Retire at <b>67</b> instead of 65: your savings could last to about age 92.</li><li>Free up a quarter of your home’s value, about <b>$225,000</b>, when you retire: your savings could last to about age 94.</li><li>Or plan on about <b>$89,900 a year</b> in total income instead of $100,000: your savings could last to age 95.</li></ul></li><li class="rec"><h3><span class="n">2</span>Critical illness insurance to protect you</h3><p>If you get seriously ill, critical illness insurance pays you a lump sum to use as you choose, for treatment, bills or time off work, so you don’t have to sell your investments or your home. It also protects the <b>$300,000</b> this plan counts on you saving over the next 15 years.</p></li><li class="rec"><h3><span class="n">3</span>Life insurance to protect your family</h3><p>If you die, life insurance pays your family a lump sum, so they can stay in the home, pay off any debts and keep the income you planned for them, including what you would have saved for retirement.</p></li><li class="rec"><h3><span class="n">4</span>Plan for the tax on your second property</h3><p>When it’s sold or passes to your family, the growth in its value is taxed as a capital gain. Life insurance can pay that tax, so your family doesn’t have to sell in a hurry. Your accountant works out the amount.</p></li><li class="rec"><h3><span class="n">5</span>Choose when to start CPP and OAS</h3><p>For each year you wait past 65, up to 70, CPP grows by 8.4% and OAS by 7.2%. Waiting suits some people and not others: it depends on your health, your other income and your savings.</p></li></ol>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div>
+      <h2 id="cta-h">Get your full retirement analysis, free</h2>
+      <p>We go through it with you: what you own and owe, the income you want, when to start CPP and OAS, and the insurance that protects the plan, alongside your accountant.</p>
+    </div>
+    <div class="go">
+      <a class="btn" href="https://calendly.com/lg-financial/intro-call?utm_source=website&utm_medium=retirement-calculator">Book a 15-minute call</a>
+      <span>or call <b>289.339.8100</b></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="fine">An estimate for discussion, in today’s dollars and before tax. It assumes your savings grow at the return you choose less inflation, what you save each year keeps pace with inflation, and the gap between the income you want and your CPP, OAS and pensions is drawn from your savings at the start of each year from your retirement age. CPP, OAS, pensions and rent are treated as starting when you retire, and property values as keeping pace with inflation. Your home counts only for the part you choose to free up. If you sell the second property, the mortgage and the percentage shown for selling costs and tax on the gain are taken off; your accountant works out the real tax. Actual returns, inflation, taxes and government benefits will differ, so results are not assured. Taxes, which accounts to draw first and when to start CPP and OAS are worked out in a full plan, alongside your accountant, who leads the tax side. The recommendations are general starting points based only on what you entered. This isn’t tax, legal or investment advice. This page doesn’t keep or send anything you enter. Serving Burlington, Oakville, Milton, Mississauga and Hamilton.</p>
+  </div>
+</footer>
+
+<div id="busy" hidden>Making your PDF…</div>
+
+<div id="report" aria-hidden="true">
+  <div class="sheet">
+    <div class="r-top"><img class="r-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAP8AAABSCAYAAACbigL6AAAg9ElEQVR42u1dabRcVZX+9q16Ly95EJIAIRDFQACRIYqECEQZpJkUHAkySBMIk4qArS2ogAOCCtKC9BKWygKaBkFBaCQMgjKGhEQ0gIQECFMICcGQhExvqtr943w3b+dw7q17qyrTyz1rvVX1qm7d8ezp29/eB+jjQ1UlfrXvQ98lfV+MYvTFsVFM7liIRURVVeyr+T4CUF11Y/hdMYpRCP8GLPixsPOjzXjdXXyNhbwEYHmhAIpRCH/fUgAlEamoaiuA5wAsBPAkBT4e/QDcAuCvVlkUCqAYfXWUNwoN5wQ/du2HAWihB9DGTXoADADQ7nkJxShGnx3RxhLv81p7AHTzT+jiV/ldBCBS1VJs8QurX4xC+PvANYpIxQi5f+2lOAQSkQqtf6nwAIpRCH/fcPnjUaXb30Kht++tp1Atpkcxiph/A0P1/VdP8ONXodBXDeBXqgfpN8cqA9gLwPYAtuY+W7nZQgBz+DoXwBwR6fLOM4qVlZ+OLEYxCuHPgOp7whsBqHoWvcXG+Y1kP3zhBbApgEMAfAHAJik/fV1VHwNwp6r+GcDSgJcSAagU07QYhdufDughFnKPoVf1rjcyCiCO9SW2+h7xJ885xPt9AMB4AFsCOBbAkoSfbQvgeAB/ADAbwPEWnAycezGKUVh+L6ZXVd0NwMEAVsbovar20O1+W0R+bwQ0oqCXPLe/xSrDHO52ZLIGMF5AJ4BbqQz+C8C/p+xjCwA3AjgSwAQRWVbQi4tRCH+28VkAPwYwlQpADIr/hqreRWGswqX7ykYB2G3rGVVPEfkC+w6ACQDmATi3xr6OBvBBVT0MwFvF9CxG4fbXiPONAHdRyJXvQWH3MQAY4Y+897k9j1ANQfw5XysAvgPgpgy7/DCAu+m1RMUULUYh/Bksr7HecUyvtPJ+3C8J7+vOMvhCn1AZeC6ARRl2uyeAbxTTsxiF8Oe7nhYj1C2BFB+MtRcvzy91Yg7vKRv2PIOIimEugO9m3PUlAIYXU7QYfVb4/Vp6/7OkWnvf6nrXVDIKoIzVEfkeft/PCL1VGrmBttji++6+UQw2C/GnHOm7o9P6ERSjGBu85beuctrETiDuwHP7y0ao4/8jL+aPFUNkto9Tfu8B7vzj1SN85vjzATye8WfHhZ5RQfwpRp9y+/0JHbKkKYJna/JbTN4+SilljgKIfxTyKHzXvsHKvyqAxzJuuwuAwUWhUTH6tPDHQuW5yzUVhMfMKwX+JOXardD384R9b1Ud6df1+6913vNnM27bD8AHkNCWrJi+xcCGnOdP4uGHXG/ruqtqNSCEEb2Akufih8KDkt+6yyvuGQ5gNwAjVXU6HFlIU7CGrN5NRVXfyfGz9kaOWYxirNckH79zTgpqXiv29fP1kmD5I8870EBVXzdftwewDYBnVXV6XPKb99q86ynXGxaFQpBiGhdjgxT+JPdeVdsBXEDLvNDjz7cAuEtVZ3Dya4Lwlz20PyT8sPTeuJaf/5dN44+9AAxV1akisrBBD2dYjp8uLKZpMTYat5+vA9FLh53rFeUMAvAqgBkBy29z+76AI4D0V1O8hBJ6U4OdjL+HqOokEXk1q+UNYBijMt6eJXBlwIWVLwb6dKovQIkFhe5d/i0BsJTvKwmluJFRAiWvWi/m9kdeVmBVStAjA4nxAGJF0A7gAFXdzRfGJBDOwy5KAMZkvDWzeL3wsw+NgI71gIVJPItG9tnM8ytG32T4iWetYUtwA56MBOi+COT4xRB7Qtx+/3hl43n0B/AxVR3tc/ozCMVgOP5+lnFfKPPRSLqxnt/6FGYE+BmNeCUhfKfW+fUVBbEmlGbWjNCGIPwh4k5k4vwQ4Pee9lwpLEBr2X0lYcMI6yF0wXXoGa2qeyRxEBJu/keR3uTDjodCoGHeLj9pv80y+dJIT80IRwL7L9XaZ18JgWoRyprgQSd6adEGhE2UPHdeEoS/xaPtlgIkGzH7XK28N3DzqyZEiHGCNoYdAuCjqrpd0s0PTNLP5AD6/uaTnuqZKP5vQ9Y7Dwuznt9nsfZm/5WNKSxopgeVdG+sAYmPsaFYfgmQd6KUVJ8l+JRT9tvihRRRCnYAkxaE8QhaAXxSVbdOm5g810EAvpzxun8Nt4IQQqm9BngGDQlSUiq2WeeSdl2h8IpdlhP/NlQlgAZIcrWMwIZW1Vfyeu4lWenIWGfL2U9TKpF1+w0waON89foA+BTi/gD2VdW2pHiVn50It1hIlnFt0tqCjVjdLPyJLMJX63d56iH8kCTr9zyPStrfhuwJrOnwYUMR/igEzGWw/CF+v9+3XxKowKVAjz/LCiwbr0HhevKNTrFe/QCclvF6JwJ4GQnknkYEPgWf2E5VR6vqmJjWnKYoshRg1TPZzfltq6oDQyQwoO8tLKOqZVUdWY9HlhTO9QXAD16PfUvAQQbhb0nBEVoSlETkEYVavG0tfTj2GioAdodjA4bGsQA+lPF6f2SaePrafZiqPqmqVVX9Vj2WhPstqeoxqvqEqiqVzTS4NQxfooKboqpf9N3nWsJtBPg85WBZc9roNtmTCQBeA/B2LBB9nONQAnAbgJdU9Y95rzfQQGYnVZ1Dctwe65Tkk+a2pWi6KCFltypVZyZh5Amjvw/burvipQUjL7RAAvGn6nkLcXigpk/AAAB7quqb3vW1I3sTj98DmJby8DdHL0/gSAA/r+ORHEbvQgy4eBeAF3hNOwI4nMe5DcA8VT1IRJ7POTE/lxPU3ZTvJxg85SNw3Y3r7rCU9btmexeh4/if8Zjvg+tDCQCfV9V2EVmeRY4SwNcR3CcAfBDAP9aq8Cdc+HacEP34v/26A8AtIjI/0LY6mK8PPCQJCHQMDvZ4xyt5S3Qn1QBU0Nvlt+IpiJL5zG8Htqr4CMB5AHbIcNu6AHyzxjYVb/u8i5l8D67ZKSjsXwLwtD8hue0IAD/lNjNU9WOxYsro2neb9zuIyOyMhuISuKYnzwGYlDetmQX4amb6MOn8QvfUv3f8/zUA/w3gTABXWsEPYT4ZlEoloc3dmhH+jCmgveHaWNs6fGuRn4ZrdhGllN/CLLLpX2DZ7LdWSa8EqvpCaH/FCz8qHtXYHm8lgL97nsJICn+W8V0Ac3PEuNWcBUGnGMG/V0Q+lWYFSWE+FsBMAN8H8Bta4qyCYs+vM4dVvFtVN6Vy6w5N+pAFDQlXM/gIOcIcyVKEFlIAAL6uqheKyKK0gq4kxeZ9Vl1rwp+0VFYNC1fxADN/Wa0ktl0aXlHyfh8q2/Xj+qQVe8Q7P1v9VwGwjG5+vP9+ACbDLcMVC68AuD5jW/AHAVyRwRJJHszGPJPhFF6YNuFZU04/BDCljh6HfuFU6nzxBGRZFmCQ+2tjiPBuxhqSMtxaCctCx6lhwfvzs5VZLL2hdG8qIouTlBhfF2V4jgN5L99JCV0yYXlRs7n5CTENArF5xUymspdOg+eSlwNgW5I197crJUzIJAAvCXCMjPv/Es8t/ryNRUbTPKE5B8A+GW5hD4CvxampGiit1pk2+o75+Nx40qexwLxOSveJyL1rqpbDO/Y+BCJvVdWh5vORqnqnqt6vqruq6h6q+gg9riUEDq+kUvaFohXABFWdyXBkHoClqvq2qn6LCsRu/2mew69UdbCqHkv3fAWAFfzdGSm1Dy2qeqaqzuLzXUSQdiaA06mA7LWfrarPqup5gXPfFsB1qrqM9S3/Io71mKruE5CzahYZj5rNJzaflwNWpGoEsN1Y3tXq6fmbbq9Dj1+GKynXE6UIv48PlFL2ZRfzbOGDn0TFNZjft3EiPSAiNgb/BIDLMt7GUwG8GIgFpRkFObRWp5uPb6nVKalJHH5NwCpqxdv7U2keDWBLc64jCYwdAuAGhlj7eUuinQXXe2ETcw+2hlvQ5TcEwG6Da41+JT2AywA84C3LfjjP4SsA/gzgZrh07kKzytLVqnpVQJHtDGABgKsA7ETs4koAt/P4VwOYyrJ1GFxot1hJG7k6ipmPEzkHf8Jznwzg4wCeUNWjvftXyuL2R822+gAGUFO1pEwG8Sz1agU53E85IYUX1bD8UiPWrwbQ/VKC2x+fQxuAN/nw2hn3xp7AUgATRWSZmTjD4NbgyzJ+AeAGv19hljZmOWL+4fZ+isjrtXjfTQLE7PkNoCJqZU67bN6X0q4r4bh7wrEgB4jIIBERAOfzu+08nGUseoupdheRcSJyhYicQwECX08y994qq9H8TrgGY3+4lCgAnKmqY839ex+A59FL5tpfRHYD8A0RGQdgCEPGPQBcE7DW3Z6Sja/pNhHpB+B7PPd9AdzB7261yi6rd9jsPP/OcLXqC/2YiBcjARd9tQU0zEX3BIQaCYtsaADFR2gNPm/bYKcfE6IIY/kZcKvt7ESLHrv83UyZ2aW12rjt0Az369F4koY8qAzClvX5WTf4jVqdlPJ4eDnG85zgnbxv3eb9U9a9z6hMXhKR0+08E5GLTQZkvDnX+4hbfFJE/uld+yTjOYwPhKggSHqD+a4TbpHVeBxi3tvU62dF5FEvJF5kFNekwLVFnvI/DcClAI4JPB+L4exrnk+lac08koA8D4T4JID5IjK5Tgqp37+vpUkTP/IIM2mYQbxdiUIMAI8A+AuAgyj4FX6/gumoWd7DugbAgRnO63UA47xQIW+tfqUOdHppLUAsqZQ3B6AbGv+kkuxnANkYKJ3G+5ln3JigoKbR0g+ngu4ivvEDVR2qquPpvi8FMEVEJjN8OBCO3xACVicG7tVc89GOPH47XFoUXJlpYoIMvWDDMHo+UcI8mMoQYYyq7gvX5OZVOF7Gc+YnI/MyQcv11nKbA42my3S/iDzfxI4zmlVZ5LQY1RpMwjZq9c0B/I6Tdhxd/W4KfgeAO+PrNQ/2Z0hfjdcCfAeLyII66JvVWvcgcP8tYWSbjHnpUYyDh9DS9QMwS1X3FZF363ieB4vI/DqeV9JzXpCgwKzH2Bp7AgTnrg7c298ZL609QbEurTGn200qOx5/sLUFSTJksLDuBIO7OfGGQwJzyGaH2gKkt8aEPyEloQSRjmN8e6uIvNQEdlS0BhohtHjEnLTzGwHgP2kVruHreII0ndzXYmrdmR7j6kIA386o1A7yAb4cYFg9oZrtA7hZTECqceyl6F1f4AsUwl3JwqtH+Nty5NzLvhEIPOvuHPNkghH8vwE4A2715I9RwYeOG+XAVroN1hCPOVm8Zy8dCFu3wgzEI7zv4Ny8g8/gTACW3t2SV/bKdQJ7IwCcxIl0hYi82szmDnkUBc8HNXLN1QSy0Kr4ke7icgAvEtjbkpNkG1qPAQT9bgPwmqcIz2JMWWt0UoM/5qU86wXRoozPbrGq3ksEGwD2E5GHanh5r6jqOF7feUSZM4GMTfbUrIKNch6nhyHpb/n/PBHZy1znK6oaP/tVvw0oGs0oR5WkZ5MWznluv/VcTjKC/1URsZ7LKcyonegvOJP1GUV1pI7GEqRqB/CzWPBjzdWE1WxyNanIMCElRYO/Bselv4+g3o0AbiFoeQaA9/M3bYyvfm0Fn+f6Nbg0Tq2xjGmpSRnPO8nLqbdG/Srz/j+ycNoDi6Kg3vUMk1ZDyhn+VfPgICLSwfg/HhcGLO/fDPBWSgivanmascBO93GALPeK4UHFw51AzzoE7sXjokYyMlHOfPGn4XLSrdSm870LQIMKIEq7+SGh5nHyuJDL6bbeHhetUAn8D4GfzwI4gcBKhb95jGjvUo9FdQ4cJxsZuvAeCOCpuMioAe8oc+7cG/fB5YYB4AhVPTxHE4koQ0fimkJZq31YWgPUHMfyz3WQeT834fgLarATawlWOSD8X46JQxkbvYayPFvHPxGRnsBvLJZji9eaw/AzOxxHIKxMMGNm2oNcC65/lJBCTLqpES36nXCU23m06FPgcu3LAXyN8Xhkio3+T0RuD3D8L8PqdQpJYy5cddxTsUJrpIFmPXGv+b1NT92jqodl7CTTv9Ga/TiN67eSyrK/nOsUisfqe8V8t39Cs9WDAviC1hmmXGDefzOlKm/rWDnQaw4piKfia4o7ReG9tTIIpAirTQP8mB6Jb9AzPs0zrSVTPVYuo2BESWmSgBu4J1ljI8wEeYWWfzZv4pFwBIy4tffLAH4vInN5jKpJqVyHXnJI2pgE4CgAbyUsR1bKYr1T7t9OrNeOUnj/bzN+F77ugd4Sz3tV9TbiFa/GRCWzaMq2DH/O8i1Mvcq9VpFOnsmboDxW43yIyBTG9TvArQNxj6o+ZlLU19PLQ9IqzTnxp0tpKEcB+DH5C1cQdO3mgi1n8+9kANeJSMUCfuYZXIPeGoxbVPVQhjJx+H1HA9hIr/CnVHd9BY5AUKUlvCdPpVM9Vi5nbJs2UZ4D8AxBkVZuuxgu//owUdNT4TrqwvT1fxCO0tkdT0Zex7FwBJ4s1/M7ABNiEkpCT4N6wbNVwm+qCJNGj6oOjYtGRGS6qm4F4HL2EzyKf1DVN9gAoj+VXCmLO5wyH9pqAWAJxqZfQnhX9tJ4oTCkHDjXz8GlbEH0fLKqLiT42lqrECkDltRqzqNLVfcnw/PfqDjPQpj0NNlcW3yvWo3sPKSq55NktB+Alap6B43YHiYFm3a+LanCnyL4RxMwqRiAbGYet97T6nmIORqo9kNCjGO3eZcC/zLfl4jUL4Pjd99DLTwWrqnFFubBzyEWMMs7Vj9VvQwuvZJlXEr3r7vJdFkw43A+ASVJ6EJksxuPe7EhyC84gbyEoygEu8I1gBjG+3MvgL9yEm9CkPctAAsyrpsIAD9gqPEMzzurZ3gnXNpsHshI5LZPA/gZwea/JOzvYjiizZMs+IGIPEe3+ds8n735rK8B8Es4QtB4OMZlPK7j/ZsdOncawq/DUX9v9s5jMYCDiaucTsEdBOBtHuMGEbnbu+avcj4+4N3Xi1X1KZ77fgA+zXl8EufyyfTQ/mju5bNU7gMMzpOefvEE9eMATuE2FWqmiQBubqAu+hgvr+qPQ83Fb86blTTOBnCVSbWdSsW0kLFwTNjppJt7P5lRw+iW7cLve6gYHmFxzjLPSh9IlH+HjJd5EsFBXwirzWzT3CheEGDzlRjbVwB05O2Ck7VzzZqop897jgDaRGRlMzv61Dhm3E6us5H7Sgwjil3/tO5AWc69nBCPbQtyib2YtLue+N2rb29WJmJLAHvTxRpBNz52n9op9M/Sek3nzT+UqPvm3H83Q4NV7ERz7DZVvQiuggoZgb3xIvJg3HteVfeGq9S6Ng3swlpaC7FWkVCW2va82EQCHbxmi+5azSvy9iz08uwrs5xbluYh/jmGfuOl8nJ7gebcu2pRr/MorXLCTfoM3ZQuj4f9/npAPbNdnkUtk+LhtyjUwwlGwayg08oHO4tx+zTuZ3de045G6F+HS+E9bEMIaul94FJ4WZfVepAWf25sWVT1dGYRbhWR39ZqT70uFoXI04o7TxFQvQoprRtP1jkWsty1PJ8kQcrQfQcBQdcUJVRKayeexzDUUuZZ9lUOPJQxcLTHLs8C9wDYVVUPEJGHs2oa77tak97G8W3Mvw4g1vCKcemrhrkXUeiXwxF1JgN4gvvYnjHSKFp+Zfw2mQK73Lv2reFaaZ2ZYy5fAOBiIxQHw6UBRwVyv42my+p2oxsRpmYeP2srqqTJHUrVZRA6ybPqUJpSylr4lnC/K3mfR63efY3gSSG0f4wpV7UtsXq4/dGq2hlX79W6AO+zWie0GRyddhRcIc29dN/9dl92ma0lcPTc+wxQNxzAEUzxtRqu+lQA94jIvzzrW1LVE2ipsy6qMQ/AcVSEJVUdTCDubG+7GQk93Er1LCpRT3Vdgita11p49aZvG6gGTCwuq7M2ommxfBp1t5YrntVVr7epSi7LbyqI3u81W4w80KqdbYj2BfCwqs6I01lJ2tyciARy8IvhmIKvw3EJDuEx1BTT+E09ANfKaBqAh5mLFwBbETEdzTRe3FTzKYJ5s637xd8cRmT0Qznm420AThORRdzHsUSNBwe2nZ7AXag7X543tkublPV4Bo0ogEaEq14r2Aj/ZE3iM/Uoslo9F/Jcm0/yGRjofxavTtNjClEiuDzjrgDeVNV5FOAVFLZlxlMoAxhINtMH4Vae7aDL3cG/2KoP8FpSlz2h74DLj06Hy2+/bbqnfJwpnC34u6VUDo+KyEyPYFNheHMegM/neF7L4Si915p2TT9naBHqSPwCgAXNmLRrejmovNaxWddQT8q4kf4CWRRnRuRdmnmPmnE/6wb8TO7Suue+y181QFwXv/sA0Xb1uu5WPc+hxFDiBS8/3Wp+W/XW24uVzRy4XPF0uKq7mHSzA4AD4Eg6Q7jPhdzu4TgM8DIOuzBO/1LOe7sK1GOYcD6ACz1vZi7v4Sb0Qv7kp3f6+MozWBPpyFoxdUrD2EzNaPJY5EYWSsV6uPS1vah5qjqbcX+Hty5dNSDc1QAqX0koRuk2bKiSaYxRCTTp7IDLyb8El7ufCWCJocTuTsu9N2P0CrMA/+CiEs8Fml+OhuMCnJbzHi2Dq566jMc/nP/vidVLdf/F86iYezJxYxf2BMHtz/u3CTGbZ3mfU+P8rEo0xYuJVHVHtux+I2vosz54a2vEAwygojvDMZcGGU8Apn1VyKojoee+XUyjxzTqrNjVdvn+HYYOL9Fiz4yJGNzHVgwz9oIj3AxhmPEqhX6KiMz14usIjhV1NnqXQ8ozfgvXMHEBlc2FnosfK4clvKYuhhs7E8vYMbTs0kauDPaG45DM573bAcB0Ebk+D2BZD8hFksw9XLDk8rVJPFqvLb/RkM+r6vV8QENNWWsUsP5pgg9PCbQYSx/n499k3D6b1v3FAOtsBK3EGDj6aZmT5in+PR6z8jyh34dCf1Qd9+VpuIqsv8K1vfoVXAtnBDrkdPD+dFD4Y6bcpSKyvF72VR8V/D3g6Lm/BpmiLHzZJi0fnhXxrqUUyLsf1gwF0xc8gnJCGmiqqr4O1/llT4Ocxy58JbCwhgQWv7BLca2koM9hbPwyXO6+M+AWDmVsPppWdFMeZwmVxKMUULWoOTubHErP5dA67kcnhf4aXsuP0Ns6OST4XcbiW6uvAH6TZ4JuJONkrmh0k/HQ3qZnVaKCfz+ATVX1VgKsn4CjZM8XkUe53VgajLmq+hFiQM/QOxtmVrR5KHDPKwA66AXE5dvD4JieUwyYeBBcPf3rAJ6I6+kbYR6ud8KfhKCy2eJ1qjqR7vY2cLTYIYzVBgSsewdd8Q66vYvozi+gm/eW7Vji5bk3V9UPk423HRx9N2bjvUIQ70m6+T5TbisWIZ2BfCk7Oy4HELd+PgvA93i9IQWx1DRd7OI1x6HMYLjGIG8W4N5q4WQ/zqM/ePPtAAK398L12RNuM4BKvJ1h3amq+gk+p4vgSnGvg6vY2xu9KduBVNpfZTr6Eu85qGlnfg9cJ6e/ALhIVS8TkT+r6nf47KfC8U3mE6humLOw3rr9CWDJgrjTielg08qH2d8AdLEV7EZgccWA+9uqqtuTcrsdHBtvkMnrL2bsP40Pf4XXPqtEK3sOXMfc1jrvwU1wba3egavAusTUd/vjXV5fhUqgy/SeX0nFtQzABX0ZKKqTmFTlM9o8sPjGOXDt0+KuyD/lMlTjAJxAAHchXJu1+ynAbYZ5OswYoEkicruqLocrsLrZa+gBr4X5NSydHQPgZLbkPhHAWBFZ6C/j1Zc8uHIdecTYhV9JAc2de1TVAxhSDKECaTGknplwOfxn4PXLQ+9qOOOISezTwLU/SOv+HJXHuXBpSyT0aFthQp7Y4ncbl78NLvPwQwBz1jZ/fwNQAF2qOomlxJebxTaW0IB0UQEvNizNyFR2vsxtN+N9t8tR9xiBjltyPcl5NSih/4N4nY3n08oPAzBQRBaaPoB9Eqspr6Pjvgjgi7SwHdTMM+GosC8CWGkYeKDrd6iqfg4ObR/cwLHvgmPjvUoFdFONct1OM9k6vJVmuozXsw9cpuLnhagnouK/oHt+o6peQPxnBxM6bgNgEz73yfQUjmZv/YP5zKZQEYxV1VvgFosZZCo9D1DVQTQQUxizw6sGHWiaYGzK1yHcz99JzDqLc+NDcF1/Z/c1JVBeR1ZgLh/cjnA53lmBIps2AAeq6pFwfeO3anABkGv51wFHxz21hhLpMvyEihH4Ds/yr0BvS6+TbFlsYf3fiyOxCex5AL7PZ78r43dQ+c/jb95kg4vxcBmfLri+9Svg2mJ9n2DsCjiaeZlew0i4zMz2AC6k624B4SeJRQ2Ea3QSG5k5BA4XqeopnB/fpKfwv30RsJV1YQFSuriW4Nh6n4Kj3Y5q8LDLGPPdSBfwOAATMlx3j3En47LmlUb4V/C7pbQMwwF8V0R+EuMi9RTtbGQAYInWdqldby+h7qDNMiUN9tRmeRSq+gCAJ0Xk/Ear4tBLRupYn6jZG5zlr/EAIgJ+R8D1lNuzCYecC1eP/zhBuKvhmmogY9/3qllMstvL5ceewDJapOEAbgVwqbEw1UZr3vuowNveAT0pS275lNqOwFyqWG+RVv09i1RmFdyEtOzKUCVkX1ECsq453CyFndRAis6Ox+H6v3XCdev9TM4sQMUUFXUbFL/bFCHFcf4IAoRTGXeu6Kuo8AaiXMqs85gHYEaeCsIsNN6+SNaSdcnxNt/tB9dDr57xFlwtfwdc6m8MAn3mMw6bruwIoPpL+f2uxAuehyOhvGPLnu36a4X7v+YblzRbEPN2qCqEvwFXkOMAuHbZWUORN2htSwQDN2kQEIzbdncYqx9b+ZjYMwCulBkU/IPAVYtq8RoKwa//XqzJe7quFMxGL/wBBbALXIfgD6zFU4iBvapH2ukxrn43XHvkoYYjcAyAxYVlL8aGOqL1IRVkXmfA8bYfXVu6xwBEsRJQQ9nthGOkjTaC/0u41X3eKQS/GIXlb2ImwNCHf4L39sNrtuDH9QgVY/Xj1F4/uCpCiwccD7eoRwHmFaMQ/ia7/QgsRPgLuG7CzRw9xtp3mti+BQ4s9Ln9d8MVmcyxzUsK4S9GMRoUfv8v8N3xqvqGNmdUVbVTVTtUdRn/ehK2naGqB9nzSjrXYhSjGE0Qfk8BlPhZu6p+WVWf1TU/HlHVI1S1HDqvQviLUbj9a9Dtj7nYItLjbdMC15rrODjgbYsmncosOCrwRABP2+P6q9T4S20X06gYhfA3SPv0uuwGV2mx3HmuIT+K2MBYYgPvyxjzvwnHLHwAjqX3Ithk1B7Hj/GLPH4xCuFf/8KHuLf/MDi+fRv/WgyqvxK9jUJXImXV1GIUoxjFKEYx+uT4f6EhMDZJ52nAAAAAAElFTkSuQmCC" alt="LG Financial Group Inc."><h1>Retirement estimate</h1><p class="r-for"></p></div>
+    <div class="r-body">
+      <h2 id="r-head"></h2>
+      <p class="r-sub" id="r-sub"></p>
+      <div class="figs">
+        <div><b id="r-avail"></b><span>Your savings when you retire, with any property sold</span></div>
+        <div><b id="r-need"></b><span id="r-need-l"></span></div>
+        <div class="extra"><b id="r-extra"></b><span>More to save each year to close the gap</span></div>
+      </div>
+      <p class="r-note" id="r-infl"></p>
+      <p class="r-note" id="r-own"></p>
+      <svg id="r-chart" class="cs" width="720" height="236"></svg>
+      <p class="r-cap">Savings by age, in today’s dollars.</p>
+      <h3 class="r-h">What you entered</h3>
+      <dl class="r-nums" id="r-nums"></dl>
+    </div>
+    <div class="r-foot"><span><b>Goran Lacic, CEO</b> · LG Financial Group Inc. · 289.339.8100 · goran@lgfinancial.ca · lgfinancial.ca</span><span class="pg"></span></div>
+  </div>
+  <div class="sheet" id="sheet2">
+    <div class="r-top slim"><img class="r-logo" alt="LG Financial Group Inc."><p class="r-for"></p></div>
+    <div class="r-body">
+      <h2 id="r-recs-h"></h2>
+      <p class="r-note">Starting points we go through with you, alongside your accountant, who leads the tax side.</p>
+      <div class="r-goran" id="r-goran" hidden><b id="r-goran-h"></b><div id="r-goran-t"></div><span>Goran Lacic, CEO · LG Financial Group Inc. · 289.339.8100</span></div>
+      <ol id="r-recs"></ol>
+      <div class="r-cta" id="r-cta">
+        <div><b>Get your full retirement analysis, free</b><p>We go through it with you: what you own and owe, the income you want, when to start CPP and OAS, and the insurance that protects the plan.</p></div>
+        <div class="go"><a href="https://calendly.com/lg-financial/intro-call?utm_source=website&utm_medium=retirement-calculator">Book a 15-minute call</a><span>or call <b>289.339.8100</b></span></div>
+      </div>
+      <p class="r-fine" id="r-fine">An estimate for discussion, in today’s dollars and before tax. It assumes your savings grow at the return you choose less inflation, what you save each year keeps pace with inflation, and the gap between the income you want and your CPP, OAS and pensions is drawn from your savings at the start of each year from your retirement age. CPP, OAS, pensions and rent are treated as starting when you retire, and property values as keeping pace with inflation. Your home counts only for the part you choose to free up. If you sell the second property, the mortgage and the percentage shown for selling costs and tax on the gain are taken off; your accountant works out the real tax. Actual returns, inflation, taxes and government benefits will differ, so results are not assured. Taxes, which accounts to draw first and when to start CPP and OAS are worked out in a full plan, alongside your accountant, who leads the tax side. The recommendations are general starting points based only on what you entered. This isn’t tax, legal or investment advice. This page doesn’t keep or send anything you enter. Serving Burlington, Oakville, Milton, Mississauga and Hamilton.</p>
+    </div>
+    <div class="r-foot"><span><b>Goran Lacic, CEO</b> · LG Financial Group Inc. · 289.339.8100 · goran@lgfinancial.ca · lgfinancial.ca</span><span class="pg"></span></div>
+  </div>
+  <div class="sheet" id="sheet3" hidden>
+    <div class="r-top slim"><img class="r-logo" alt="LG Financial Group Inc."><p class="r-for"></p></div>
+    <div class="r-body" id="r-body3"></div>
+    <div class="r-foot"><span><b>Goran Lacic, CEO</b> · LG Financial Group Inc. · 289.339.8100 · goran@lgfinancial.ca · lgfinancial.ca</span><span class="pg"></span></div>
+  </div>
+</div>
+    </div>
+
+    <section class="cta-band enquiry" id="enquiry">
+      <div class="container">
+        <div class="cta-band__panel">
+          <div class="enquiry__intro">
+            <h2>Talk to us about your retirement</h2>
+            <p>Leave your name and number. We will call you back within one business day.</p>
+            <p class="enquiry__call">Or call us now: <a href="tel:+12893398100">289 339-8100</a></p>
+          </div>
+          <div class="form-card">
+            <div class="form-success" role="status" aria-live="polite">
+              <p>Thank you! We will call you soon.</p>
+            </div>
+            <form action="/api/form/" method="POST" name="tax-planning-lead" data-lead-form>
+              <input type="hidden" name="form-name" value="tax-planning-lead">
+              <input type="hidden" name="interest" value="Retirement calculator">
+              <p hidden><label>Don't fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+              <div class="form-row">
+                <label for="eq-name">Your name</label>
+                <input id="eq-name" name="name" type="text" autocomplete="name" required placeholder="John Smith">
+              </div>
+              <div class="form-row">
+                <label for="eq-phone">Phone number</label>
+                <input id="eq-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="289 555-0123">
+              </div>
+              <div class="form-row">
+                <label for="eq-email">Email (optional)</label>
+                <input id="eq-email" name="email" type="email" autocomplete="email" placeholder="john@example.com">
+              </div>
+              <button class="btn btn--primary" type="submit">Call Me Back</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label="LG Financial Group Inc - Home"><img src="/assets/logo/lg-financial-logo-footer.png" alt="LG Financial Group Inc" width="255" height="82"></a>
+        <p>We help Ontario business owners keep more of the money their company makes. Since 2008.</p>
+        <p class="footer-areas">Based in Burlington. Serving Oakville, Milton, Mississauga, Hamilton &amp; the GTA.</p>
+        <ul class="footer-social" aria-label="Social media">
+          <li><a href="https://www.instagram.com/lgfinancialgroup" target="_blank" rel="noopener noreferrer" aria-label="Visit LG Financial Group on Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></a></li>
+        </ul>
+        <p class="footer-disclaimer">This website gives general information only. It is not tax, legal or investment advice. Tax rules can change. Talk with your accountant before you decide.</p>
+      </div>
+      <nav class="footer-col" aria-label="Our plans">
+        <h4>Our 3 Plans</h4>
+        <ul>
+          <li><a href="/insured-retirement-program/">Corporate Insured Retirement Program (IRP)</a></li>
+          <li><a href="/critical-illness-insurance/">Critical Illness Insurance</a></li>
+          <li><a href="/individual-pension-plan/">Individual Pension Plan (IPP)</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="More services">
+        <h4>More Services</h4>
+        <ul>
+          <li><a href="/life-insurance/">Life Insurance</a></li>
+          <li><a href="/group-benefits/">Group Benefits Plans</a></li>
+          <li><a href="/investments/">Investments</a></li>
+          <li><a href="/estate-planning/">Estate Planning</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Financial calculators">
+        <h4>Financial Calculators</h4>
+        <ul>
+          <li><a href="/estate-tax-calculator/">Estate Tax Calculator</a></li>
+          <li><a href="/rrsp-tfsa-calculator/">RRSP and TFSA Calculator</a></li>
+          <li><a href="/bonus-vs-critical-illness-calculator/">Bonus vs Critical Illness Calculator</a></li>
+          <li><a href="/retirement-calculator/">Retirement Calculator</a></li>
+          <li><a href="/financial-security-check-up/">Financial Security Check-Up</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Company">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/about-us/">About Us</a></li>
+          <li><a href="/insights/">Blog</a></li>
+          <li><a href="/contact-us/">Contact Us</a></li>
+          <li><a href="/partners/">Partner with Us</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><a href="tel:+12893398100">289 339-8100</a></p>
+        <p><a href="mailto:info@lgfinancial.ca">info@lgfinancial.ca</a></p>
+        <address>2944 Addison St<br>Burlington, ON L7M 4M6</address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 LG Financial Group Inc.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/main.js?v=20261113b" defer></script>
+<script src="/assets/js/lead-tracking.js?v=20261107" defer></script>
+
+<script>
+{
+// CALC START
+function money(x) { return (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-CA'); }
+function calc(p) {
+  var n = Math.max(0, p.retire - p.age), start = Math.max(p.age, p.retire), yrs = Math.max(0, p.plan - start);
+  var r1 = (1 + p.pre / 100) / (1 + p.inf / 100) - 1, r2 = (1 + p.post / 100) / (1 + p.inf / 100) - 1;
+  var fvf = Math.abs(r1) < 1e-9 ? n : (Math.pow(1 + r1, n) - 1) / r1;
+  var pvad = Math.abs(r2) < 1e-9 ? yrs : (1 - Math.pow(1 + r2, -yrs)) / r2 * (1 + r2);
+  var liquid = p.rrsp + p.tfsa + p.nreg + p.corp;
+  var fromHome = p.home * p.homefree / 100, fromProp = p.sell ? p.prop * (1 - p.cost / 100) - p.mort : 0;
+  var avail = liquid * Math.pow(1 + r1, n) + p.save * fvf + fromHome + fromProp;
+  var income = p.pension + (p.sell ? 0 : p.rent);
+  var gap = Math.max(0, p.want - income), need = gap * pvad, diff = avail - need;
+  var extra = diff < 0 && n > 0 ? -diff / fvf : 0;
+  function path(save) {
+    var pts = [], b = liquid, a = p.age, out = null;
+    for (; a < p.retire; a++) { pts.push([a, b]); b = b * (1 + r1) + save; }
+    b += fromHome + fromProp;
+    for (; a <= 100; a++) {
+      if (out === null && gap > 0 && b < gap - 0.5) out = a;
+      pts.push([a, out === null ? Math.max(0, b) : 0]);
+      b = (b - gap) * (1 + r2);
+    }
+    return { pts: pts, out: out };
+  }
+  var now = path(p.save);
+  return { n: n, gap: gap, income: income, avail: avail, need: need, diff: diff, extra: extra, out: now.out,
+           fromHome: fromHome, fromProp: fromProp, own: liquid + p.home + p.prop - p.mort,
+           now: now.pts, fix: extra > 0 ? path(p.save + extra).pts : null };
+}
+function words(r, p) {
+  var outAge = r.out === null ? 'past 100' : 'about age ' + r.out;
+  if (r.gap <= 0) return ['Your CPP, OAS, pensions' + (p.sell || !p.rent ? '' : ' and rent') + ' cover the income you want.', 'Your savings are extra: about <b>' + money(r.avail) + '</b> by the time you retire.', ''];
+  if (r.diff >= 0) return ['You’re on track: your savings could ' + lastText(r.out) + '.', 'You could have about <b>' + money(r.diff) + '</b> more than you need to pay <b>' + money(p.want) + '</b> a year to age ' + p.plan + '.', ''];
+  var sub = r.n > 0
+    ? 'Saving about <b>' + money(r.extra) + ' more a year</b> from now could make your savings last to age ' + p.plan + '.'
+    : 'You’re at your retirement age now, so the gap is closed by spending less, working longer or other income. We can look at your options together.';
+  return ['At this pace, your savings could run out at ' + outAge + '.', sub, 'short'];
+}
+function ownText(r, p) {
+  var t = 'Everything you own today, less the mortgage: <b>' + money(r.own) + '</b>.';
+  var got = [];
+  if (r.fromHome > 0) got.push(money(r.fromHome) + ' from downsizing your home');
+  if (p.sell && p.prop > 0) got.push(money(r.fromProp) + ' from selling your second property, after the mortgage, costs and tax');
+  if (got.length) t += ' Added when you retire: ' + got.join(' and ') + '.';
+  var kept = [];
+  if (p.home - r.fromHome > 0) kept.push((r.fromHome > 0 ? 'the rest of your home (' : 'your home (') + money(p.home - r.fromHome) + ')');
+  if (!p.sell && p.prop > 0) kept.push('your second property (' + money(p.prop) + ')');
+  if (kept.length) t += ' Still yours and not spent: ' + kept.join(' and ') + '.';
+  if (!p.sell && p.rent > 0) t += ' The rent, ' + money(p.rent) + ' a year, counts as retirement income.';
+  return t;
+}
+function pctText(x) { return (Math.round(x * 100) / 100) + '%'; }
+function inflText(r, p) {
+  if (r.n <= 0 || !p.want) return 'All figures are in today’s dollars.';
+  return 'With inflation at ' + pctText(p.inf) + ' a year, <b>' + money(p.want) + '</b> today is about <b>' +
+    money(p.want * Math.pow(1 + p.inf / 100, r.n)) + '</b> a year by the time you retire at ' + p.retire +
+    '. All figures here are in today’s dollars.';
+}
+function lastText(out) { return out === null ? 'last past age 100' : 'last to about age ' + out; }
+function withP(p, k, v) { var q = {}; for (var i in p) q[i] = p[i]; q[k] = v; return q; }
+function recs(r, p) {
+  var list = [], more = [];
+  if (r.gap > 0 && r.diff < 0) {
+    var li = [];
+    if (r.n > 0) li.push('Save about <b>' + money(r.extra) + ' more a year</b> from now: your savings could last to age ' + p.plan + '.');
+    if (r.n > 0 && p.retire + 2 <= 80) li.push('Retire at <b>' + (p.retire + 2) + '</b> instead of ' + p.retire + ': your savings could ' + lastText(calc(withP(p, 'retire', p.retire + 2)).out) + '.');
+    if (p.home > 0 && p.homefree < 25) li.push('Free up a quarter of your home’s value, about <b>' + money(p.home * 0.25) + '</b>, when you retire: your savings could ' + lastText(calc(withP(p, 'homefree', 25)).out) + '.');
+    var total = Math.floor((r.income + Math.max(0, r.avail) * r.gap / r.need) / 100) * 100;
+    li.push('Or plan on about <b>' + money(total) + ' a year</b> in total income instead of ' + money(p.want) + ': your savings could last to age ' + p.plan + '.');
+    list.push({ t: 'Ways to make your savings last longer', d: 'Each of these, on its own:', li: li, lead: 1 });
+  } else {
+    list.push({ t: 'Plan for what’s left over', lead: 1,
+      d: 'You could have about <b>' + money(r.gap > 0 ? r.diff : r.avail) + '</b> more than your income needs. Naming beneficiaries on your RRSPs, RRIFs, TFSAs and segregated funds lets that money go straight to your family, generally outside your estate, and life insurance can pay the tax due at death so they keep more of it.' });
+  }
+  var ins = [
+    { t: 'Critical illness insurance to protect you', d: 'If you get seriously ill, critical illness insurance pays you a lump sum to use as you choose, for treatment, bills or time off work, so you don’t have to sell your investments or your home.' +
+      (r.n > 0 && p.save > 0 ? ' It also protects the <b>' + money(p.save * r.n) + '</b> this plan counts on you saving over the next ' + r.n + ' years.' : '') },
+    { t: 'Life insurance to protect your family', d: 'If you die, life insurance pays your family a lump sum, so they can stay in the home, pay off any debts and keep the income you planned for them' +
+      (r.n > 0 ? ', including what you would have saved for retirement' : '') + '.' }];
+  if (p.corp > 0) more.push({ t: 'Use your company', d: 'With <b>' + money(p.corp) + '</b> invested inside your company, an Individual Pension Plan (IPP) can let the company put more aside for your retirement than an RRSP allows. Corporate-owned life insurance can help keep the company’s investment income under $50,000 a year, so it keeps its small business rate.' });
+  if (p.prop > 0 && !p.sell) more.push({ t: 'Plan for the tax on your second property', d: 'When it’s sold or passes to your family, the growth in its value is taxed as a capital gain. Life insurance can pay that tax, so your family doesn’t have to sell in a hurry. Your accountant works out the amount.' });
+  if (p.prop > 0 && p.sell) more.push({ t: 'Time the sale of your second property', d: 'This plan sells it when you retire and allows <b>' + money(p.prop * p.cost / 100) + '</b> for selling costs and tax. When and how you sell can change the tax, so plan it with your accountant, who leads the tax side.' });
+  if (p.age < 70) more.push({ t: 'Choose when to start CPP and OAS', d: 'For each year you wait past 65, up to 70, CPP grows by 8.4% and OAS by 7.2%. Waiting suits some people and not others: it depends on your health, your other income and your savings.' });
+  if (r.gap > 0) more.push({ t: 'Turn part of your savings into income for life', d: 'A life annuity pays a set income for as long as you live, so that part of your income can’t run out, however long you live.' });
+  return list.concat(ins, more.slice(0, 2));
+}
+function recsHtml(list) {
+  return list.map(function (x, i) {
+    return '<li class="rec' + (x.lead ? ' lead' : '') + '"><h3><span class="n">' + (i + 1) + '</span>' + x.t + '</h3>' + (x.d ? '<p>' + x.d + '</p>' : '') +
+      (x.li ? '<ul>' + x.li.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul>' : '') + '</li>';
+  }).join('');
+}
+// CALC END
+const $ = (id) => document.getElementById(id);
+const num = (s) => { const x = parseFloat(String(s).replace(/[^0-9.-]/g, '')); return isNaN(x) ? 0 : x; };
+const short = (x) => x >= 1e6 ? '$' + (x / 1e6).toFixed(x % 1e6 ? 1 : 0).replace('.0', '') + 'M' : x >= 1e3 ? '$' + Math.round(x / 1e3) + 'K' : '$' + Math.round(x);
+const MONEY = ['rrsp', 'tfsa', 'nreg', 'corp', 'save', 'home', 'prop', 'rent', 'mort', 'want', 'pension'];
+const NUMS = MONEY.concat(['age', 'retire', 'homefree', 'plan', 'inf', 'pre', 'post', 'cost']);
+const svgNS = 'http://www.w3.org/2000/svg';
+let res = null, inp = null;
+
+function read() {
+  const p = {};
+  for (const id of NUMS) p[id] = num($(id).value);
+  p.sell = $('sell').checked;
+  if (p.plan <= Math.max(p.age, p.retire)) p.plan = Math.max(p.age, p.retire) + 1;
+  return p;
+}
+function update() {
+  inp = read();
+  $('age-o').value = inp.age; $('retire-o').value = inp.retire;
+  $('homefree-o').value = inp.homefree ? money(inp.home * inp.homefree / 100) + ' (' + inp.homefree + '%)' : 'Keep it';
+  $('inf-o').value = pctText(inp.inf); $('pre-o').value = pctText(inp.pre); $('post-o').value = pctText(inp.post);
+  for (const b of document.querySelectorAll('.seg3 button')) b.setAttribute('aria-pressed', String(+b.dataset.pre === inp.pre && +b.dataset.post === inp.post));
+  res = calc(inp);
+  $('infl').innerHTML = inflText(res, inp);
+  const [h, sub, cls] = words(res, inp);
+  $('headline').textContent = h; $('headline').className = cls; $('sub').innerHTML = sub;
+  $('avail').textContent = money(Math.max(0, res.avail));
+  $('need').textContent = money(res.need);
+  $('need-l').textContent = 'Needed for your income to age ' + inp.plan;
+  $('extra').textContent = money(res.extra);
+  $('own').innerHTML = ownText(res, inp);
+  const who = $('who').value.trim().replace(/\s+/g, ' ');
+  $('for').hidden = !who;
+  $('for').textContent = who ? 'Prepared for ' + who + ' · ' + new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+  if (who) $('headline').textContent = who + ', ' + h.charAt(0).toLowerCase() + h.slice(1);
+  $('recs-h').textContent = who ? 'Recommendations for ' + who : 'Our recommendations';
+  $('rec-list').innerHTML = recsHtml(recs(res, inp));
+  draw();
+  fillReport(who);
+}
+function el(tag, attrs, text) {
+  const e = document.createElementNS(svgNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function draw() {
+  const svg = $('chart');
+  if (!res) return;
+  const W = svg.clientWidth || 640;
+  drawChart(svg, W, Math.round(Math.max(230, Math.min(340, W * 0.52))));
+}
+function drawChart(svg, W, H) {
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('height', H);
+  svg.replaceChildren();
+  const pad = { l: 52, r: 14, t: 26, b: 46 };
+  const all = res.now.concat(res.fix || []);
+  const top = Math.max(1, ...all.map((q) => q[1]));
+  const step = (() => { const raw = top / 4, m = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map((k) => k * m).find((s) => s >= raw); })();
+  const maxY = Math.ceil(top / step) * step;
+  const a0 = inp.age, a1 = 100;
+  const x = (a) => pad.l + (a - a0) / Math.max(1, a1 - a0) * (W - pad.l - pad.r);
+  const y = (v) => H - pad.b - v / maxY * (H - pad.t - pad.b);
+  for (let v = 0; v <= maxY + 1; v += step) {
+    svg.append(el('line', { class: v ? 'grid' : 'axis', x1: pad.l, x2: W - pad.r, y1: y(v), y2: y(v) }));
+    svg.append(el('text', { x: pad.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, short(v)));
+  }
+  const tick = W < 420 ? 20 : 10;
+  for (let a = Math.ceil(a0 / tick) * tick; a <= a1; a += tick) svg.append(el('text', { x: x(a), y: H - 6, 'text-anchor': 'middle' }, a));
+  const line = (pts) => pts.map((q, i) => (i ? 'L' : 'M') + x(q[0]).toFixed(1) + ' ' + y(q[1]).toFixed(1)).join(' ');
+  svg.append(el('path', { class: 'area', d: line(res.now) + ' L' + x(res.now[res.now.length - 1][0]) + ' ' + y(0) + ' L' + x(a0) + ' ' + y(0) + ' Z' }));
+  if (inp.retire > inp.age && inp.retire < a1) {
+    svg.append(el('line', { class: 'ret', x1: x(inp.retire), x2: x(inp.retire), y1: pad.t - 6, y2: H - pad.b }));
+    svg.append(el('text', { class: 'lab lab-ret', x: x(inp.retire), y: pad.t - 10, 'text-anchor': x(inp.retire) > W - 90 ? 'end' : 'middle' }, 'Retire at ' + inp.retire));
+  }
+  if (res.fix) svg.append(el('path', { class: 'fix', d: line(res.fix) }));
+  svg.append(el('path', { class: 'now', d: line(res.now) }));
+  const peak = (pts) => pts.reduce((m, q) => (q[1] > m[1] ? q : m), pts[0]);
+  const side = (a) => (x(a) > W * 0.6 ? 'end' : 'start');
+  const pn = peak(res.now);
+  if (res.fix) {
+    const pf = peak(res.fix);
+    svg.append(el('text', { class: 'lab lab-fix', x: x(pf[0]) + (side(pf[0]) === 'end' ? -8 : 8), y: y(pf[1]) - 8, 'text-anchor': side(pf[0]) }, 'Saving ' + short(res.extra) + ' more a year'));
+  }
+  // "Your plan now" sits under the blue line where it clears it (over the label's whole width), else above the peak
+  const sd = side(pn[0]), lx = x(pn[0]) + (sd === 'end' ? -10 : 10);
+  const span = res.now.filter((q) => (sd === 'end' ? x(q[0]) >= lx - 100 && x(q[0]) <= lx + 10 : x(q[0]) >= lx - 10 && x(q[0]) <= lx + 100));
+  let ly = y(pn[1]) - 8;
+  if (res.fix) { const below = y(Math.min(...span.map((q) => q[1]))) + 20; if (below <= H - pad.b - 6) ly = below; }
+  svg.append(el('text', { class: 'lab lab-now', x: lx, y: ly, 'text-anchor': sd }, 'Your plan now'));
+  if (res.out !== null) {
+    svg.append(el('circle', { class: 'dot', cx: x(res.out), cy: y(0), r: 5.5 }));
+    svg.append(el('text', { class: 'lab lab-out', x: x(res.out), y: y(0) + 18, 'text-anchor': x(res.out) > W - 60 ? 'end' : x(res.out) < pad.l + 40 ? 'start' : 'middle' }, 'Runs out at ' + res.out));
+  }
+}
+const today = () => new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+function fillReport(who) {
+  for (const e of document.querySelectorAll('.r-for')) e.textContent = (who ? 'Prepared for ' + who + ' · ' : '') + today();
+  $('r-head').textContent = $('headline').textContent; $('r-head').className = $('headline').className;
+  $('r-sub').innerHTML = $('sub').innerHTML;
+  for (const id of ['avail', 'need', 'need-l', 'extra']) $('r-' + id).textContent = $(id).textContent;
+  $('r-infl').innerHTML = $('infl').innerHTML; $('r-own').innerHTML = $('own').innerHTML;
+  drawChart($('r-chart'), 720, 236);
+  const rows = [['Age today', inp.age], ['Retire at', inp.retire], ['Plan income to age', inp.plan],
+    ['RRSP or RRIF', money(inp.rrsp)], ['TFSA', money(inp.tfsa)], ['Non-registered', money(inp.nreg)],
+    ['Inside your company', money(inp.corp)], ['You save each year', money(inp.save)],
+    ['Your home', money(inp.home) + (inp.homefree ? ', free up ' + inp.homefree + '%' : ', kept')]];
+  if (inp.prop || inp.mort || inp.rent) rows.push(['Second property', money(inp.prop) + (inp.sell ? ', sold' : ', kept')], ['Mortgage on it', money(inp.mort)], ['Rent from it, a year', money(inp.rent)]);
+  rows.push(['Income you want, a year', money(inp.want)], ['CPP, OAS and pensions', money(inp.pension)], ['Inflation', pctText(inp.inf)],
+    ['Return before you retire', pctText(inp.pre)], ['Return in retirement', pctText(inp.post)]);
+  $('r-nums').innerHTML = rows.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('');
+  $('r-recs-h').textContent = $('recs-h').textContent;
+  $('r-recs').innerHTML = $('rec-list').innerHTML;
+  const notes = $('notes') ? $('notes').value.trim() : '';
+  if ($('notes-h')) $('notes-h').textContent = 'Goran’s recommendations' + (who ? ' for ' + who : '');
+  $('r-goran').hidden = !notes;
+  $('r-goran-h').textContent = 'Goran’s recommendations' + (who ? ' for ' + who : '');
+  // plain text: blank lines start paragraphs, lines starting with - or • become a list
+  const box = $('r-goran-t'); box.replaceChildren();
+  let ul = null, para = null;
+  for (const line of notes.split('\n')) {
+    const t = line.trim(), m = t.match(/^[-•*]\s*(.*)$/);
+    if (!t) { ul = null; para = null; continue; }
+    if (m) { if (!ul) { ul = document.createElement('ul'); box.append(ul); para = null; } const li = document.createElement('li'); li.textContent = m[1]; ul.append(li); }
+    else { ul = null; if (!para) { para = document.createElement('p'); box.append(para); } else para.append(document.createElement('br')); para.append(t); }
+  }
+}
+// Page 2 holds the recommendations; when Goran's notes make it too full, the call box and fine print move to a page 3.
+function paginate() {
+  const b2 = document.querySelector('#sheet2 .r-body');
+  b2.append($('r-cta'), $('r-fine')); $('sheet3').hidden = true;
+  document.body.classList.add('capturing');
+  if ($('sheet2').scrollHeight > $('sheet2').clientHeight + 1) { $('r-body3').append($('r-cta'), $('r-fine')); $('sheet3').hidden = false; }
+  document.body.classList.remove('capturing');
+  const sheets = [...document.querySelectorAll('#report .sheet:not([hidden])')];
+  sheets.forEach((s, i) => { s.querySelector('.pg').textContent = 'Page ' + (i + 1) + ' of ' + sheets.length; });
+}
+addEventListener('beforeprint', () => { update(); paginate(); });
+// The PDF layout carries its own logo and fine print, and sits at the top level of <body>, so printing and
+// Save as PDF keep working when the calculator is placed inside the website's own header and footer.
+for (const e of document.querySelectorAll('#report .r-logo')) e.src = document.querySelector('#report .r-logo').src;
+document.body.append($('busy'), $('report'));
+
+const framed = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+let dl = null, libs = null;
+const say = (t) => { $('pdf-msg').textContent = t; };
+// Inside claude.ai the page can't open the print window or download by itself: it saves through the platform.
+if (framed) {
+  $('print').hidden = true; $('save-pdf').hidden = true;
+  (window.claude && window.claude.use ? window.claude.use('downloads') : Promise.resolve(null)).then((d) => {
+    dl = d; $('save-pdf').hidden = !d; if (d) say('To print, open the saved PDF.');
+  }, () => {});
+}
+$('print').addEventListener('click', () => { update(); paginate(); window.print(); });
+const load = (src, sri) => new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = src; s.integrity = sri; s.crossOrigin = 'anonymous'; s.onload = ok; s.onerror = no; document.head.append(s);
+});
+async function makePdf() {
+  libs = libs || Promise.all([
+    load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', 'sha512-BNaRQnYJYiPSqHHDb58B0yaPfCu+Wgds8Gp/gU33kqBtgNS4tSPHuGibyoeqMV/TJlSKda6FXzoEyYGjTe+vXA=='),
+    load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', 'sha512-qZvrmS2ekKPF2mSznTQsxqPgnpkI4DNTlrdUmTzrDgektczlKNRRhy5X5AAOnx5S09ydFYWWNSfcEqDTTHgtNA==')
+  ]).catch((e) => { libs = null; throw e; });
+  await libs;
+  update(); paginate();
+  const sx = window.scrollX, sy = window.scrollY;
+  document.body.classList.add('capturing'); window.scrollTo(0, 0);
+  try {
+    await document.fonts.ready;
+    for (const e of $('r-chart').querySelectorAll('*')) {  // the PDF draws the chart as a picture, so its colours go inline
+      const c = getComputedStyle(e);
+      for (const k of ['fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'opacity', 'font-size', 'font-weight']) e.style.setProperty(k, c.getPropertyValue(k));
+      e.style.fontFamily = 'Inter, Helvetica, Arial, sans-serif';
+    }
+    const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'letter' });
+    const sheets = [...document.querySelectorAll('#report .sheet:not([hidden])')];
+    for (let i = 0; i < sheets.length; i++) {
+      const canvas = await window.html2canvas(sheets[i], { scale: 2, backgroundColor: '#FFFFFF', logging: false, windowWidth: 900 });
+      if (i) doc.addPage('letter', 'portrait');
+      doc.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 612, 792);
+      const s = sheets[i].getBoundingClientRect();
+      for (const a of sheets[i].querySelectorAll('a[href^="https:"]')) {
+        const r = a.getBoundingClientRect();
+        doc.link((r.left - s.left) * 0.75, (r.top - s.top) * 0.75, r.width * 0.75, r.height * 0.75, { url: a.href });
+      }
+    }
+    doc.setProperties({ title: 'Retirement estimate', author: 'LG Financial Group Inc.' });
+    return doc.output('blob');
+  } finally {
+    document.body.classList.remove('capturing'); window.scrollTo(sx, sy);
+  }
+}
+$('save-pdf').addEventListener('click', async () => {
+  const who = $('who').value.trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
+  const filename = 'LG-Financial-Retirement-Estimate' + (who ? '-' + who : '') + '.pdf';
+  $('save-pdf').disabled = true; $('busy').hidden = false; say('Making your PDF…');
+  try {
+    const blob = await makePdf();
+    $('busy').hidden = true;
+    if (dl) {
+      await dl.save({ filename, data: blob });
+      say('Saved ' + filename + '. To print, open the saved PDF.');
+    } else {
+      const u = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = u; a.download = filename; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(u), 60000);
+      say('Saved ' + filename + ' to your downloads.');
+    }
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'declined') say('Not saved.');
+    else if (code === 'rate_limited') say('A save is already waiting for your answer.');
+    else if (['unavailable', 'not_granted', 'capability_disabled', 'capability_removed', 'host_unavailable'].includes(code)) { say('Saving isn’t available here. Open the calculator in a browser on a computer to save it.'); $('save-pdf').hidden = true; }
+    else say('Sorry, the PDF couldn’t be made. Please try again.');
+  } finally {
+    $('busy').hidden = true; $('save-pdf').disabled = false;
+  }
+});
+const tidy = (e) => { if (e.value.trim()) e.value = Math.round(num(e.value)).toLocaleString('en-CA'); };
+$('f').addEventListener('input', update);
+for (const b of document.querySelectorAll('.seg3 button')) b.addEventListener('click', () => {
+  for (const [id, v] of [['pre', b.dataset.pre], ['post', b.dataset.post]]) { $(id).value = v; $(id).dispatchEvent(new Event('input', { bubbles: true })); }
+});
+for (const id of MONEY) $(id).addEventListener('blur', (e) => tidy(e.target));
+const ro = new ResizeObserver(draw);
+ro.observe($('chart'));
+update();
+}
+</script>
+</body>
+</html>

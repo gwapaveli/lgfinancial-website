@@ -145,12 +145,12 @@
     });
   }
 
-  // Phones and tablets: keep one Get in Contact button in reach until the form is on screen.
+  // Phones and tablets: keep one Contact Us button in reach until the form is on screen.
   var enquiry = document.getElementById('enquiry');
   if (enquiry) {
     var bar = document.createElement('div');
     bar.className = 'mobile-cta';
-    bar.innerHTML = '<a class="btn btn--primary" href="#enquiry">Get in Contact</a>';
+    bar.innerHTML = '<a class="btn btn--primary" href="#enquiry">Contact Us</a>';
     document.body.appendChild(bar);
     var link = bar.querySelector('a');
     var toggleBar = function () {

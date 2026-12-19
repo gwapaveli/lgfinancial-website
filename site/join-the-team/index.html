@@ -226,7 +226,7 @@
       </nav>
       <div class="header-actions">
         <a class="header-call" href="tel:+12893398100" aria-label="Call LG Financial Group at 289 339-8100"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg></a>
-        <a class="btn btn--primary btn--sm header-cta" href="#enquiry">Get in Contact</a>
+        <a class="btn btn--primary btn--sm header-cta" href="/contact-us/">Contact Us</a>
         <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
           <span class="nav-toggle__bar" aria-hidden="true"></span>
         </button>
@@ -255,7 +255,7 @@
         <li><a href="/join-the-team/" aria-current="page">Join the Team</a></li>
       </ul>
       <div class="mobile-nav__cta">
-        <a class="btn btn--primary" href="#enquiry">Get in Contact</a>
+        <a class="btn btn--primary" href="/contact-us/">Contact Us</a>
         <a class="btn btn--secondary" href="tel:+12893398100">Call 289 339-8100</a>
       </div>
     </div>
@@ -287,7 +287,7 @@
       </div>
     </div>
 
-    <form class="apply" id="enquiry" name="join-the-team" method="post" action="/api/form/" novalidate>
+    <form class="apply" id="apply" name="join-the-team" method="post" action="/api/form/" novalidate>
       <input type="hidden" name="form-name" value="join-the-team">
       <p hidden><label>Don't fill this out if you are human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <h2>Tell us about you</h2>
@@ -460,14 +460,14 @@
     </div>
   </footer>
 
-  <script src="/assets/js/main.js?v=20261113b" defer></script>
+  <script src="/assets/js/main.js?v=20261218a" defer></script>
 <script src="/assets/js/lead-tracking.js?v=20261107" defer></script>
   <script>
   // Join the Team form: checks the required fields, then sends in the background to the site's form handler,
   // which emails goran@lgfinancial.ca. If the background send fails, the form posts normally and comes back
   // to /join-the-team/?sent=true. Not counted as a client lead in Google Ads (it has no data-lead-form).
   {
-    const form = document.getElementById('enquiry');
+    const form = document.getElementById('apply');
     const status = document.getElementById('status');
     const button = form.querySelector('.send');
     const role = document.getElementById('role'), lic = document.getElementById('licence'), licRow = document.getElementById('licence-row');

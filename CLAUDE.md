@@ -36,7 +36,7 @@ The visitors are older business owners. The site exists to get them to call.
 - Simple grade 3 language: short sentences, everyday words, explain a term once.
 - No em dashes or en dashes anywhere.
 - Short pages: a hero, a few short sections, at most 4 FAQs, then the form.
-- One call to action: a single "Get in Contact" button in the hero and the header, jumping to the page's form (`#enquiry`).
+- One call to action: a single "Contact Us" button in the hero and the header, jumping to the page's form (`#enquiry`). A page without a call-back form (Join the Team, Blog, Privacy Policy, 404) sends it to `/contact-us/` instead.
 - Forms stay at name, phone, optional email and one "Call Me Back" button.
 - No small print, side notes or per-page disclaimers. The one-line footer disclaimer stays. One exception: a graphic that compares tax numbers gets one short "Good to know" line under it (`.fig__note`) with its assumptions.
 - Headings and FAQ questions use the searched phrases in `docs/seo/KEYWORDS.md`.

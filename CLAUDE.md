@@ -50,7 +50,7 @@ The visitors are older business owners. The site exists to get them to call.
 - No invented numbers. Every figure must trace to a source (see `docs/content-sources/`). If it can't, show the idea without dollar amounts.
 - Goran's title: "Goran Lacic, Financial Advisor and CEO, LG Financial Group". He does not hold the CFP®: never write "CFP®" or "Financial Planner" (Goran, December 1, 2026).
 - Never write a client story or a quote in Goran's voice unless he gave those exact words.
-- Address everywhere: 2944 Addison St, Burlington, ON L7M 4M6. Keep it until the office moves; Goran will say when, and then it comes off every page (December 1, 2026). Area line: "Based in Burlington. Serving Oakville, Milton, Mississauga, Hamilton & the GTA." Phone: 289 339-8100.
+- No street address anywhere on the site, not even in the Google data on the home page. Where an address went, write "Burlington, Ontario" (Goran, December 21, 2026). A new office opens in January 2027; add its street address on every page only when Goran gives it. Area line: "Based in Burlington. Serving Oakville, Milton, Mississauga, Hamilton & the GTA." Phone: 289 339-8100.
 
 ## How it must look
 

@@ -610,23 +610,13 @@
       "statusCode": 301
     },
     {
-      "source": "/key-person-insurance",
-      "destination": "/critical-illness-insurance/",
-      "statusCode": 301
-    },
-    {
-      "source": "/key-person-insurance/",
-      "destination": "/critical-illness-insurance/",
-      "statusCode": 301
-    },
-    {
       "source": "/buy-sell-insurance",
-      "destination": "/",
+      "destination": "/key-person-insurance/",
       "statusCode": 301
     },
     {
       "source": "/buy-sell-insurance/",
-      "destination": "/",
+      "destination": "/key-person-insurance/",
       "statusCode": 301
     },
     {

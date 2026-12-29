@@ -1715,8 +1715,10 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
 .calc__check { display: flex; align-items: flex-start; gap: 10px; font-size: 1rem; color: var(--grey-800); cursor: pointer; }
 .calc__check input { width: 20px; height: 20px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--navy); }
 .calc__warn { margin: 0; padding: 10px 14px; font-size: 0.95rem; font-weight: 600; line-height: 1.45; color: var(--navy); background: var(--white); border: 1px solid var(--navy); border-radius: var(--radius-sm); }
+.calc__duo { display: grid; gap: 26px; }
 @media (min-width: 760px) {
   .calc__rows { grid-template-columns: 1fr 1fr; }
+  .calc__row--full { grid-column: 1 / -1; }
   .calc__settings { grid-template-columns: repeat(4, 1fr); }
   .calc__settings--3 { grid-template-columns: repeat(3, 1fr); }
   .calc__duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }

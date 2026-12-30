@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=20261229b">
 
   <script type="application/ld+json">
 {
@@ -59,7 +59,8 @@
       },
       "about": {
         "@id": "https://lgfinancial.ca/#insuranceagency"
-      }
+      },
+      "dateModified": "2026-12-29"
     },
     {
       "@type": "Service",
@@ -134,6 +135,62 @@
           }
         }
       ]
+    },
+    {
+      "@type": [
+        "InsuranceAgency",
+        "FinancialService"
+      ],
+      "@id": "https://lgfinancial.ca/#insuranceagency",
+      "name": "LG Financial Group Inc",
+      "url": "https://lgfinancial.ca/",
+      "foundingDate": "2008",
+      "telephone": "+1-289-339-8100",
+      "email": "info@lgfinancial.ca",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Burlington",
+        "addressRegion": "ON",
+        "addressCountry": "CA"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Burlington"
+        },
+        {
+          "@type": "City",
+          "name": "Oakville"
+        },
+        {
+          "@type": "City",
+          "name": "Milton"
+        },
+        {
+          "@type": "City",
+          "name": "Mississauga"
+        },
+        {
+          "@type": "City",
+          "name": "Hamilton"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Ontario"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/lgfinancialgroup",
+        "https://www.facebook.com/lgfinancialgroup",
+        "https://www.linkedin.com/company/lg-financial-group-inc-ca"
+      ],
+      "founder": {
+        "@type": "Person",
+        "@id": "https://lgfinancial.ca/about-us/#goran",
+        "name": "Goran Lacic",
+        "jobTitle": "Financial Advisor and CEO",
+        "url": "https://lgfinancial.ca/about-us/"
+      }
     }
   ]
 }
@@ -331,7 +388,26 @@
       </div>
     </section>
 
-    <section class="section" id="what-happens">
+    <section class="section" id="facts">
+      <div class="container container--narrow">
+        <div class="section-head">
+          <span class="eyebrow">Quick Facts</span>
+          <h2>Tax and probate at death in Ontario: 2026 numbers</h2>
+          <p class="lead">Based on the rules from <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/life-events/doing-taxes-someone-died.html" rel="noopener">CRA</a> and the <a href="https://www.ontario.ca/page/estate-administration-tax" rel="noopener">Ontario government</a>. Updated December 29, 2026.</p>
+        </div>
+        <table class="est-table est-table--facts">
+          <tbody>
+            <tr><th scope="row">Highest tax on a capital gain</th><td>About 26.8% of the gain</td></tr>
+            <tr><th scope="row">Highest tax on an RRSP or RRIF</th><td>53.53% of the money in it</td></tr>
+            <tr><th scope="row">Probate</th><td>Nothing on the first $50,000, then $15 for every $1,000</td></tr>
+            <tr><th scope="row">Lifetime capital gains exemption</th><td>$1,275,000 per person, on small business shares that qualify</td></tr>
+            <tr><th scope="row">When the tax is due</th><td>April 30 of the next year, or 6 months after a death in November or December</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="what-happens">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">What Happens</span>
@@ -346,7 +422,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="what-is-taxed">
+    <section class="section" id="what-is-taxed">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">What Is Taxed</span>
@@ -385,7 +461,7 @@
       </div>
     </section>
 
-    <section class="section" id="exemption">
+    <section class="section section--alt" id="exemption">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">The Exemption</span>
@@ -400,7 +476,7 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="preservation">
+    <section class="section" id="preservation">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Wealth Preservation</span>
@@ -436,7 +512,7 @@
       </div>
     </section>
 
-    <section class="section" id="second-to-die">
+    <section class="section section--alt" id="second-to-die">
       <div class="container">
         <div class="split split--top">
           <div>
@@ -461,12 +537,12 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="your-team">
+    <section class="section" id="your-team">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Your Team</span>
           <h2>Your advisor, your accountant and your lawyer</h2>
-          <p class="lead">A good estate plan needs all three. We are based in Burlington, and we work with the accountant and lawyer you already have in Oakville, Hamilton, Milton or Mississauga.</p>
+          <p class="lead">A good estate plan needs all three. LG Financial Group is an independent firm in Burlington, Ontario, led by <a href="/about-us/">Goran Lacic</a>. We have helped business owners since 2008. We work with the accountant and lawyer you already have in Oakville, Hamilton, Milton or Mississauga.</p>
         </div>
         <div class="cards cards--3">
           <article class="card">
@@ -489,7 +565,7 @@
       </div>
     </section>
 
-    <section class="section" id="faq">
+    <section class="section section--alt" id="faq">
       <div class="container container--narrow">
         <div class="section-head text-center">
           <span class="eyebrow">Questions</span>

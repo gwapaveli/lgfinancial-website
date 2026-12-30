@@ -1688,6 +1688,8 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
 .est-table tbody th { font-weight: 600; color: var(--grey-800); }
 .est-table .is-total th, .est-table .is-total td { font-weight: 700; color: var(--navy); border-bottom: 0; border-top: 2px solid var(--navy); }
 .est-table .is-key { font-weight: 700; color: var(--navy); }
+.est-table--facts td, .est-table--facts tbody th { white-space: normal; text-align: left; }
+.est-table--facts td { font-weight: 600; color: var(--navy); }
 .est-list { margin: 0; padding-left: 1.2em; }
 .est-list li { margin-bottom: 8px; color: var(--grey-700); }
 .est-list li b { color: var(--navy); }
@@ -1748,6 +1750,8 @@ a.card:hover .card__icon { background: var(--navy); color: var(--white); }
   .est-table td { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border: 0; text-align: right; }
   .est-table td::before { content: attr(data-label); text-align: left; font-weight: 400; color: var(--grey-600); }
   .est-table td:empty { display: none; }
+  .est-table--facts td { display: block; text-align: left; }
+  .est-table--facts td::before { content: none; }
   .est-table .is-total th, .est-table .is-total td { border-top: 0; }
   .est-table tr.is-total { border-top: 2px solid var(--navy); border-bottom: 0; }
 }
